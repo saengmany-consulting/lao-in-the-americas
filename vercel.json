@@ -1,0 +1,143 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/_blob/4cb37896d21cdc8f5d1bf306fe3bc152",
+      "destination": "/media/4cb37896d21cdc8f5d1bf306fe3bc152.jpg"
+    },
+    {
+      "source": "/_blob/5e98ece9ad32407134f644d62ab0db39",
+      "destination": "/media/5e98ece9ad32407134f644d62ab0db39.jpg"
+    },
+    {
+      "source": "/_blob/6231c8f2e3b480f0087c83a4a56f0648",
+      "destination": "/media/6231c8f2e3b480f0087c83a4a56f0648.jpg"
+    },
+    {
+      "source": "/_blob/6978e5f50eb10209168e843815109cc5",
+      "destination": "/media/6978e5f50eb10209168e843815109cc5.jpg"
+    },
+    {
+      "source": "/_blob/7341d34e474d719610bc9b5dfb46e204",
+      "destination": "/media/7341d34e474d719610bc9b5dfb46e204.jpg"
+    },
+    {
+      "source": "/_blob/7cd48c4f20b0d0447d9615c3a0c3efdd",
+      "destination": "/media/7cd48c4f20b0d0447d9615c3a0c3efdd.jpg"
+    },
+    {
+      "source": "/_blob/8e77d3440d2409a75e340dda2ef8e9f6",
+      "destination": "/media/8e77d3440d2409a75e340dda2ef8e9f6.jpg"
+    },
+    {
+      "source": "/_blob/8e93162b50e52b18354756e064dc2b65",
+      "destination": "/media/8e93162b50e52b18354756e064dc2b65.jpg"
+    },
+    {
+      "source": "/_blob/957a21a29c2315c7f5383585a488da9e",
+      "destination": "/media/957a21a29c2315c7f5383585a488da9e.jpg"
+    },
+    {
+      "source": "/_blob/a1f4ee601c2779212b833db223b8392d",
+      "destination": "/media/a1f4ee601c2779212b833db223b8392d.jpg"
+    },
+    {
+      "source": "/_blob/a6ffb58f4749926bb72ca958149b938e",
+      "destination": "/media/a6ffb58f4749926bb72ca958149b938e.jpg"
+    },
+    {
+      "source": "/_blob/aa5e69613a05f0d3aa4b48846974c222",
+      "destination": "/media/aa5e69613a05f0d3aa4b48846974c222.jpg"
+    },
+    {
+      "source": "/_blob/ad91d27b4a16bbb7114eed5eec2cfae6",
+      "destination": "/media/ad91d27b4a16bbb7114eed5eec2cfae6.jpg"
+    },
+    {
+      "source": "/_blob/b81d13898e0fb72f01fc49352aa5827f",
+      "destination": "/media/b81d13898e0fb72f01fc49352aa5827f.jpg"
+    },
+    {
+      "source": "/_blob/b93082261ef1b1ee6d74038ff8969cf0",
+      "destination": "/media/b93082261ef1b1ee6d74038ff8969cf0.jpg"
+    },
+    {
+      "source": "/_blob/c75135af9159f13c62afc96ed6cda728",
+      "destination": "/media/c75135af9159f13c62afc96ed6cda728.jpg"
+    },
+    {
+      "source": "/_blob/d1e617bdf9aa5cbdbe1a781fbde37472",
+      "destination": "/media/d1e617bdf9aa5cbdbe1a781fbde37472.jpg"
+    },
+    {
+      "source": "/_blob/d3b430ab4f2f795863c03ed2cfdcb008",
+      "destination": "/media/d3b430ab4f2f795863c03ed2cfdcb008.jpg"
+    },
+    {
+      "source": "/_blob/f209a70c13f1b132554326d047a3297a",
+      "destination": "/media/f209a70c13f1b132554326d047a3297a.jpg"
+    },
+    {
+      "source": "/_blob/:id",
+      "destination": "https://trkzwlltoygmrxdstijx.supabase.co/storage/v1/object/public/archive-media/blob/:id"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "laoarchive.com"
+        }
+      ],
+      "destination": "https://laoarchive.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.laoarchive.com"
+        }
+      ],
+      "destination": "https://laoarchive.org/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(countries|countries-lo|states).json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
