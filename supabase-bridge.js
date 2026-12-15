@@ -1,6 +1,6 @@
 /* Lao in the Americas: connects the page to Supabase.
-   It offers the same small interface the page used inside Claude
-   (window.claude.use("db" | "user" | "assets")), backed by the
+   It offers a small interface
+   (window.archiveApp.use("db" | "user" | "assets")), backed by the
    archive_docs table, Supabase Auth (email sign-in links) and the
    archive-media storage bucket. */
 (function () {
@@ -197,7 +197,7 @@
     });
   }
 
-  window.claude = {
+  window.archiveApp = {
     use: function (name) {
       if (name === "db") return Promise.resolve(db);
       if (name === "assets") return Promise.resolve(assets);

@@ -5,8 +5,6 @@
 <meta property="og:title" content="Lao in the Americas">
 <meta property="og:description" content="A free digital archive of Lao life in the United States, Canada and South America. Add your family's story.">
 <meta property="og:url" content="https://laoarchive.org/">
-<meta name="claude:search" content="Lao in the Americas, a digital archive of Lao history in the Americas. Lao families add their own recorded or written stories, and anyone can search a library of news, books, research, films, radio, events, art and archive records, filter by type and region, or explore them on an interactive map and timeline. Includes Learn and Teach pages, a My submissions page, and an editors-only admin area with a review queue for community submissions. Bright white design with Lao textile accents in navy, red, yellow, green and blue, similar to SAADA or Historypin.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -1290,15 +1288,15 @@ function renderLearn(){const t=id=>S.stories.find(s=>s.id===id);
   $("#eras").innerHTML=ERAS.map(e=>`<div class="era"><div class="when">${e.when}</div><div><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>${(e.more||[]).map(m=>`<p>${esc(m)}</p>`).join("")}<div class="links">${e.ids.map(id=>{const s=t(id);return s?`<a class="chip" href="#i-${id}">${esc(s.title)}</a>`:""}).join("")}</div></div></div>`).join("");renderWar();renderLaws()}
 $("#terms").innerHTML=TERMS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("");
 wireTeach();renderTeach();
-const SITE_URL="https://claude.ai/artifact/HGLiKBXi9EeFdxtW79okgf",SITE_NAME="Lao in the Americas",SITE_YEAR="2026";
+const SITE_URL="https://laoarchive.org/",SITE_NAME="Lao in the Americas",SITE_YEAR="2026";
 let CITES=[];
 function updateCite(){const box=$("#citeBox");if(!box)return;const now=new Date(),mo=now.toLocaleString("en-US",{month:"long"}),moS=now.toLocaleString("en-US",{month:"short"}),d=now.getDate(),y=now.getFullYear();
-  const rec=S.view==="item"?(S.all.find(x=>x.id===S.item)||null):null,t=rec?String(rec.title||"Untitled"):"",kind=rec?(TMAP[typeOf(rec)]||["","Record"])[1]:"";
-  CITES=rec?[["Chicago",`${SITE_NAME}. “${t}.” ${kind}. Accessed ${mo} ${d}, ${y}. ${SITE_URL}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${t} [${kind}]. Retrieved ${mo} ${d}, ${y}, from ${SITE_URL}`],["MLA",`“${t}.” ${SITE_NAME}, ${SITE_YEAR}, ${SITE_URL}. Accessed ${d} ${moS}. ${y}.`]]
-    :[["Chicago",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}. Accessed ${mo} ${d}, ${y}. ${SITE_URL}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${SITE_NAME}: A digital archive of Lao life in the Americas. Retrieved ${mo} ${d}, ${y}, from ${SITE_URL}`],["MLA",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}, ${SITE_URL}. Accessed ${d} ${moS}. ${y}.`]];
+  const rec=S.view==="item"?(S.all.find(x=>x.id===S.item)||null):null,t=rec?String(rec.title||"Untitled"):"",kind=rec?(TMAP[typeOf(rec)]||["","Record"])[1]:"",U=rec?SITE_URL+"#i-"+rec.id:SITE_URL;
+  CITES=rec?[["Chicago",`${SITE_NAME}. “${t}.” ${kind}. Accessed ${mo} ${d}, ${y}. ${U}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${t} [${kind}]. Retrieved ${mo} ${d}, ${y}, from ${U}`],["MLA",`“${t}.” ${SITE_NAME}, ${SITE_YEAR}, ${U}. Accessed ${d} ${moS}. ${y}.`]]
+    :[["Chicago",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}. Accessed ${mo} ${d}, ${y}. ${U}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${SITE_NAME}: A digital archive of Lao life in the Americas. Retrieved ${mo} ${d}, ${y}, from ${U}`],["MLA",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}, ${U}. Accessed ${d} ${moS}. ${y}.`]];
   const src=rec&&/^https:\/\//.test(rec.source||"")?rec.source:"",holder=rec?String(rec.archive||srcName(rec)||""):"";
   const when=rec?String(rec.dateText||(rec.year?rec.year+(rec.yearEnd&&rec.yearEnd!=rec.year?"–"+rec.yearEnd:""):"")):"";
-  const orig=src&&holder?`${rec.creator?rec.creator+". ":""}“${t}.” ${when&&!t.includes(String(rec.year))?when+". ":""}${holder}. ${src}. Found via ${SITE_NAME}, ${SITE_URL}.`:"";
+  const orig=src&&holder?`${rec.creator?rec.creator+". ":""}“${t}.” ${when&&!t.includes(String(rec.year))?when+". ":""}${holder}. ${src}. Found via ${SITE_NAME}, ${U}.`:"";
   if(orig)CITES=[["Original",orig]].concat(CITES);
   const row=(c,i)=>`<div class="citerow"><b>${c[0]}</b><span>${esc(c[1])}</span><button class="btn" type="button" data-cite="${i}">Copy</button></div>`;
   const story=rec&&!isAdminRec(rec)?(typeOf(rec)==="Writing"?" This work belongs to its author: name the author in your citation.":" Personal stories belong to the people who shared them: name the storyteller in your citation."):"";
@@ -1760,7 +1758,7 @@ function renderMine(){const el=$("#mineBody");
 /* ---------- data ---------- */
 renderLearn();route();renderPanel();
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&/\/_blob\//.test(t.src||"")){t.style.visibility="hidden"}},true);
-const C=window.claude;
+const C=window.archiveApp;
 const timer=setTimeout(()=>{if(!S.stories.length){S.status="The shared archive can't be reached yet. Stories will appear when it connects.";render();if(S.view==="map")renderPanel()}},10000);
 if(C?.use){
   C.use("user").then(async u=>{if(!u)return;try{me=await u.id()}catch(_){}try{canEdit=!!(await u.canEdit())}catch(_){}adminReady();if(S.mode==="story"&&S.view==="map")renderStory();if(S.view==="item")renderItem()});
