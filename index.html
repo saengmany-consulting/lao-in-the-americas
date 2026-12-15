@@ -347,6 +347,16 @@ nav a{padding:8px 10px}
 .aboutbody h2:first-child{margin-top:0}
 .aboutbody ul{display:grid;gap:8px}
 .contactf{max-width:560px;margin-top:12px}
+.workpage{max-width:860px}
+.workpage .lede{font-size:19px}
+.workpage h2{scroll-margin-top:96px;margin-top:36px}
+.svcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:8px}
+.svc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.svc h3{margin:0 0 6px;font-size:17px;color:var(--indigo)}
+.svc p{margin:0}
+.workpage ul,.workpage ol{display:grid;gap:8px}
+.workpage details.more{border-top:1px solid var(--line);padding:10px 0}
+.workpage details.more summary{cursor:pointer;font-weight:600;color:var(--indigo)}
 @media(max-width:780px){.aboutgrid{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;flex-wrap:wrap}}
 .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
 .tagrow .chip{font-size:13px;min-height:30px;padding:4px 11px;color:var(--indigo)}
@@ -433,6 +443,7 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
       <a href="#tours" data-v="tours" data-i18n="nav.tours">Tours</a>
       <a href="#learn" data-v="learn" data-i18n="nav.learn">Learn</a>
       <a href="#teach" data-v="teach" data-i18n="nav.teach">Teach</a>
+      <a href="#work" data-v="work">Work with me</a>
       <a href="#about" data-v="about" data-i18n="nav.about">About</a>
       <a href="#admin" data-v="admin" id="navAdmin" hidden>Admin<span id="qn" hidden></span></a>
     </nav>
@@ -614,16 +625,94 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
   </div></section>
 </div>
 
+<!-- WORK WITH ME -->
+<div id="v-work" data-view hidden>
+  <div class="chead" style="--c:#0e3a71"><div class="wrap"><a href="#">← Home</a><h1>Work with me</h1><p>Help for community groups building their own public history projects, archives and collections.</p></div></div>
+  <section class="band"><div class="wrap workpage prose">
+    <p class="lede">Many communities keep their history in boxes of photographs, recordings on old phones, temple and association records, and the memories of elders. I help community organizations turn that into something lasting: a project, an archive or a collection that the community shapes and owns.</p>
+    <p>I work with community organizations, cultural and faith groups, temples, associations, libraries and small museums, and I bring particular experience with immigrant and refugee communities. If your group is interested in developing a public history project, an archive or a collection and needs a thought partner, I would be glad to talk.</p>
+    <p class="bar"><a class="btn primary" href="#work" data-jump-work="wk-contact">Start a conversation</a></p>
+
+    <h2 id="wk-help">How I can help</h2>
+    <div class="svcgrid">
+        <div class="svc"><h3>Planning and scoping</h3><p>Decide what to collect, who it is for, who makes decisions, and a realistic first step.</p></div>
+        <div class="svc"><h3>Oral history and digital storytelling</h3><p>Train community members to record interviews and short digital stories, with question guides and consent forms.</p></div>
+        <div class="svc"><h3>Organizing and caring for collections</h3><p>Sort, list and describe photographs, documents and objects, and store them safely.</p></div>
+        <div class="svc"><h3>Consent, rights and community ownership</h3><p>Set up consent, privacy and takedown practices so people stay in control of their own stories.</p></div>
+        <div class="svc"><h3>Digital archives and platforms</h3><p>Choose or build a place to share your collection online, from a simple website to a full digital archive like this one.</p></div>
+        <div class="svc"><h3>Partnerships and funding</h3><p>Plan grant proposals, and connect with libraries and archives that can help care for a collection over the long term.</p></div>
+    </div>
+
+    <h2 id="wk-projects">Past projects</h2>
+    <ul>
+      <li><b>Lao in the Americas.</b> This archive: a community-built digital archive of Lao life across the Americas, with family stories, a map, tours and more than 500 records.</li>
+      <li><b>Immigrant Stories Digital Storytelling Project.</b> Co-founded and developed a project that helps immigrants and refugees record and share their own stories, with lesson plans for teachers.</li>
+      <li><b><i>Missing Voices from the Vietnam War Era: The Stories of Minnesota's Southeast Asian Women</i>.</b> Led the development of a documentary project recording the experiences of Southeast Asian women in Minnesota.</li>
+      <li><b>Community Digital Repository.</b> Developed a digital repository for community public history collections, built around community participation.</li>
+    </ul>
+
+    <h2 id="wk-how">How it works</h2>
+    <ol class="steps">
+      <li><b>A first conversation.</b> We talk about your community, what you have and what you hope to do.</li>
+      <li><b>A plan that fits.</b> Together we decide what kind of support makes sense: a single workshop, a short project or ongoing advising.</li>
+      <li><b>Your community leads.</b> Your community keeps ownership of its stories and collections. My role is to share tools and experience, and to help your group build the skills to carry the work forward.</li>
+    </ol>
+
+    <h2 id="wk-about">About me</h2>
+    <p>I'm Saengmany Ratsabout, an independent scholar and public historian with more than 20 years of experience with archives, libraries, nonprofits and cultural institutions. I founded Lao in the Americas. I have also consulted with the Community Archive Collaborative, advised the Lao Oral History Archive, advise the Lao American Archive Project, and co-founded the Lao Arts and Culture Collective.</p>
+    <details class="more"><summary>Talks, workshops and panels</summary>
+      <ul>
+        <li>Panelist, “Refugee Experience as History,” 50 Years Since the Fall of Saigon symposium, University of Wisconsin–Madison, 2025.</li>
+        <li>Panelist, North Star Journey Live on preserving immigrant family histories, Sahan Journal and MPR News, 2025.</li>
+        <li>Workshop on Southeast Asian history and the diaspora, Global Youth Exchange, Minneapolis Institute of Art, 2020.</li>
+        <li>Invited talk, “Reading Immigrant Stories: A Critical Appraisal,” Global Asia Research Center Workshop, Waseda University, Tokyo, Japan, 2019.</li>
+        <li>Workshop, “The Craft of Digital Storytelling,” and talk, “Documenting History in the Digital Age,” U.S. Embassy American Center, Vientiane, Laos, 2018.</li>
+        <li>Presentation on the Immigrant Stories project, Southeast Asian American Studies Conference, 2017.</li>
+      </ul>
+    </details>
+    <details class="more"><summary>Writing</summary>
+      <ul>
+        <li><a href="https://www.mnhs.org/mnopedia/search/index/immigrants-and-refugees-minnesota-connecting-past-and-present" target="_blank" rel="noopener">“Immigrants and Refugees in Minnesota: Connecting Past and Present”</a>, MNopedia, Minnesota Historical Society (republished in MinnPost, 2025).</li>
+        <li><a href="https://criticalrefugeestudies.com/archives/name-written-on-sand" target="_blank" rel="noopener">“Name Written on Sand”</a>, Critical Refugee Studies Collective, 2025.</li>
+        <li><a href="https://www.movinglivesmn.org/dear-minnesota-saengmany-ratsabout/" target="_blank" rel="noopener">“Dear Minnesota”</a>, Moving Lives MN, 2018.</li>
+        <li>Co-author, <i>Teaching Immigration with the Immigrant Stories Project</i> lesson plans, Immigration History Research Center, University of Minnesota.</li>
+      </ul>
+    </details>
+    <details class="more"><summary>Education</summary>
+      <ul>
+        <li>M.A. in Southeast Asian Studies, University of Wisconsin–Madison.</li>
+        <li>Master of Liberal Studies, University of Minnesota.</li>
+        <li>B.A. in Anthropology, St. Cloud State University.</li>
+      </ul>
+    </details>
+
+    <h2 id="wk-contact">Start a conversation</h2>
+    <p>Tell me a little about your group and your project. I'll write back to set up a time to talk. To send this, you'll be asked to sign in with your email, so I can reply.</p>
+    <form id="workForm" class="contactf">
+      <label>Your name<input id="wk-name" type="text" maxlength="80" required></label>
+      <label>Organization or group<input id="wk-org" type="text" maxlength="120" required></label>
+      <label>Community you work with (optional)<input id="wk-comm" type="text" maxlength="120" placeholder="For example, Lao families in Rochester"></label>
+      <label>Where are you in the process?<select id="wk-stage"><option>Just an idea</option><option>Planning a project</option><option>Already collecting stories or materials</option><option>We have a collection that needs care or a home</option></select></label>
+      <label>What do you have so far? (optional)<textarea id="wk-have" maxlength="1500" placeholder="Photographs, recordings, documents, objects, elders ready to share their stories…"></textarea></label>
+      <label>Timeline<select id="wk-time"><option>No set timeline</option><option>Within 3 months</option><option>3 to 12 months</option><option>Tied to an anniversary or event</option></select></label>
+      <label>Funding<select id="wk-fund"><option>Not yet</option><option>Applying for a grant</option><option>We have funding</option><option>Not sure</option></select></label>
+      <label>Tell me about your project<textarea id="wk-body" maxlength="3000" required></textarea></label>
+      <label>How to reach you<input id="wk-reach" type="text" maxlength="160" required placeholder="An email or phone number"></label>
+      <div class="err" id="wk-err"></div><button class="btn primary" type="submit">Send</button><p class="note" id="wk-msg" role="status"></p>
+    </form>
+  </div></section>
+</div>
+
 <!-- ABOUT -->
 <div id="v-about" data-view hidden>
   <div class="chead" style="--c:#0e3a71"><div class="wrap"><a href="#">← Home</a><h1><span data-i18n="about.h1">About Lao in the Americas</span></h1><p data-i18n="about.lede">Who we are, what we collect, how records are made, and how your stories are protected.</p></div></div>
   <section class="band"><div class="wrap aboutgrid">
-    <nav class="toc" aria-label="On this page"><a href="#about" data-jump="ab-about">About</a><a href="#about" data-jump="ab-collect">What we collect</a><a href="#about" data-jump="ab-records">How records are made</a><a href="#about" data-jump="ab-rights">Consent, rights &amp; takedowns</a><a href="#about" data-jump="ab-privacy">Privacy</a><a href="#about" data-jump="ab-support">Support the archive</a><a href="#about" data-jump="ab-consult">Consultation for community groups</a><a href="#about" data-jump="ab-contact">Contact the editors</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#about" data-jump="ab-about">About</a><a href="#about" data-jump="ab-collect">What we collect</a><a href="#about" data-jump="ab-records">How records are made</a><a href="#about" data-jump="ab-rights">Consent, rights &amp; takedowns</a><a href="#about" data-jump="ab-privacy">Privacy</a><a href="#about" data-jump="ab-support">Support the archive</a><a href="#about" data-jump="ab-contact">Contact the editors</a></nav>
     <div class="prose aboutbody">
       <h2 id="ab-about">About the archive</h2>
       <p>Lao in the Americas is a digital archive of ethnic Lao life in the United States, Canada and South America: how families came, and the communities they have built since. It brings together family stories, writing and photographs shared by Lao people themselves, alongside news, books, films, research and archive records held by libraries and other institutions.</p>
       <p>It is a community project, not a government or university site, and it grows through the people who share their stories.</p>
-      <p>Lao in the Americas was founded by Saengmany Ratsabout. It builds on his years of archival research, the resources he has collected over that time, and his leadership in developing public history projects.</p>
+      <p>Lao in the Americas was founded by Saengmany Ratsabout. It builds on his years of archival research, the resources he has collected over that time, and his leadership in developing public history projects. Community groups that want to start their own history project can find out more under <a href="#work">Work with me</a>.</p>
 
       <h2 id="ab-collect">What we collect</h2>
       <p><b>Who.</b> The archive is about ethnic Lao people and their descendants in the Americas. It also covers the history in Laos and in the camps of Thailand and the Philippines that explains how Lao families came.</p>
@@ -657,46 +746,10 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
       <p>Donations help pay for hosting, the web address and the time it takes to review submissions, check facts and add new records. Sharing a family story, sending a correction or telling a friend about the archive helps too.</p>
       <p class="bar"><a class="btn primary" data-donate href="#" target="_blank" rel="noopener" hidden>Become a paid subscriber</a></p>
 
-      <h2 id="ab-consult">Consultation for community groups</h2>
-      <p>For community groups interested in developing public history projects or archives and in need of a thought partner, I am available for consultation. I'm Saengmany Ratsabout, an independent scholar and public historian. I bring more than 20 years of experience with archives, libraries, nonprofits and cultural institutions.</p>
-      <h3>Public history projects</h3>
-      <ul>
-        <li>Co-founded and developed the Immigrant Stories Digital Storytelling Project.</li>
-        <li>Led the development of <i>Missing Voices from the Vietnam War Era: The Stories of Minnesota's Southeast Asian Women</i>.</li>
-        <li>Developed the Community Digital Repository.</li>
-        <li>Consulted with the Community Archive Collaborative.</li>
-        <li>Advised the Lao Oral History Archive, and advise the Lao American Archive Project.</li>
-        <li>Co-founded the Lao Arts and Culture Collective.</li>
-        <li>Founded Lao in the Americas.</li>
-      </ul>
-      <h3>Talks, workshops and panels</h3>
-      <ul>
-        <li>Panelist, “Refugee Experience as History,” 50 Years Since the Fall of Saigon symposium, University of Wisconsin–Madison, 2025.</li>
-        <li>Panelist, North Star Journey Live on preserving immigrant family histories, Sahan Journal and MPR News, 2025.</li>
-        <li>Workshop on Southeast Asian history and the diaspora, Global Youth Exchange, Minneapolis Institute of Art, 2020.</li>
-        <li>Invited talk, “Reading Immigrant Stories: A Critical Appraisal,” Global Asia Research Center Workshop, Waseda University, Tokyo, Japan, 2019.</li>
-        <li>Workshop, “The Craft of Digital Storytelling,” and talk, “Documenting History in the Digital Age,” U.S. Embassy American Center, Vientiane, Laos, 2018.</li>
-        <li>Presentation on the Immigrant Stories project, Southeast Asian American Studies Conference, 2017.</li>
-      </ul>
-      <h3>Writing</h3>
-      <ul>
-        <li><a href="https://www.mnhs.org/mnopedia/search/index/immigrants-and-refugees-minnesota-connecting-past-and-present" target="_blank" rel="noopener">“Immigrants and Refugees in Minnesota: Connecting Past and Present”</a>, MNopedia, Minnesota Historical Society (republished in MinnPost, 2025).</li>
-        <li><a href="https://criticalrefugeestudies.com/archives/name-written-on-sand" target="_blank" rel="noopener">“Name Written on Sand”</a>, Critical Refugee Studies Collective, 2025.</li>
-        <li><a href="https://www.movinglivesmn.org/dear-minnesota-saengmany-ratsabout/" target="_blank" rel="noopener">“Dear Minnesota”</a>, Moving Lives MN, 2018.</li>
-        <li>Co-author, <i>Teaching Immigration with the Immigrant Stories Project</i> lesson plans, Immigration History Research Center, University of Minnesota.</li>
-      </ul>
-      <h3>Education</h3>
-      <ul>
-        <li>M.A. in Southeast Asian Studies, University of Wisconsin–Madison.</li>
-        <li>Master of Liberal Studies, University of Minnesota.</li>
-        <li>B.A. in Anthropology, St. Cloud State University.</li>
-      </ul>
-      <p>Send a message below and choose “Consultation for a public history project” as the subject.</p>
-
       <h2 id="ab-contact">Contact the editors</h2>
       <p>Questions, corrections, takedown requests or ideas for partnerships: send a message here. Only the editors can read it.</p>
       <form id="contactForm" class="contactf">
-        <label>Subject<select id="ct-subj"><option>A question</option><option>A correction</option><option>A takedown request</option><option>Lao translation</option><option>Partnership or donation of materials</option><option>Consultation for a public history project</option><option>Something else</option></select></label>
+        <label>Subject<select id="ct-subj"><option>A question</option><option>A correction</option><option>A takedown request</option><option>Lao translation</option><option>Partnership or donation of materials</option><option>Something else</option></select></label>
         <label>Your message<textarea id="ct-body" maxlength="3000" required></textarea></label>
         <label>Your name (optional)<input id="ct-name" type="text" maxlength="80"></label>
         <label>How to reach you (optional)<input id="ct-reach" type="text" maxlength="160" placeholder="An email or phone number, if you'd like a reply"></label>
@@ -1059,7 +1112,7 @@ function flyTour(){const t=tourBy(S.tour),st=tourStops(t);if(!st.length||!W)retu
 function route(){const h=location.hash.slice(1);let v="home";
   if(h.startsWith("t-")&&tourBy(h.slice(2))){v="map";S.tour=h.slice(2);S.mode="tour";S.sel=null;S.tourFlown=null}
   else if(h==="map"||h.startsWith("s-")){v="map";if(h==="map"&&S.tour){S.tour=null;if(S.mode!=="add")S.mode="list"}}
-  else if(h==="learn")v="learn";else if(h==="teach")v="teach";else if(h==="library")v="library";else if(h==="voices")v="voices";else if(h==="tours")v="tours";else if(h==="collections")v="collections";else if(h==="admin")v="admin";else if(h==="mine")v="mine";else if(h==="about")v="about";
+  else if(h==="learn")v="learn";else if(h==="teach")v="teach";else if(h==="library")v="library";else if(h==="voices")v="voices";else if(h==="tours")v="tours";else if(h==="collections")v="collections";else if(h==="admin")v="admin";else if(h==="mine")v="mine";else if(h==="about")v="about";else if(h==="work")v="work";
   else if(h.startsWith("i-")){v="item";S.item=h.slice(2);S.itemKey=null}
   else if(h.startsWith("c-")&&COLS.some(c=>"c-"+c.slug===h)){v="col";S.col=h.slice(2)}
   if(v!=="map"&&S.tour){S.tour=null;if(S.mode==="tour")S.mode="list"}
@@ -1403,6 +1456,14 @@ $("#contactForm").onsubmit=async e=>{e.preventDefault();const v=id=>($(id)?.valu
   btn.disabled=true;err.textContent="";
   try{await submitToQueue({kind:"contact",title:"Message: "+v("#ct-subj"),body:v("#ct-body")+(v("#ct-reach")?"\n\nHow to reach me: "+v("#ct-reach"):""),by:v("#ct-name")||"A visitor",uid:me||null});
     $("#ct-body").value="";msg.textContent="Thank you. Your message went to the editors."}catch(x){err.textContent=x&&x.message?x.message:errMsg(x)}btn.disabled=false};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jump-work]");if(!b)return;e.preventDefault();const t=document.getElementById(b.dataset.jumpWork);if(t)t.scrollIntoView({behavior:"smooth"})});
+$("#workForm").onsubmit=async e=>{e.preventDefault();const v=id=>($(id)?.value||"").trim(),err=$("#wk-err"),msg=$("#wk-msg"),btn=e.target.querySelector("button[type=submit]");
+  if(!v("#wk-name")||!v("#wk-org")||!v("#wk-reach")){err.textContent="Add your name, your group and how to reach you.";return}
+  if(v("#wk-body").length<5){err.textContent="Write a few words about your project.";return}
+  btn.disabled=true;err.textContent="";
+  const body=["Organization: "+v("#wk-org"),v("#wk-comm")?"Community: "+v("#wk-comm"):"","Stage: "+v("#wk-stage"),"Timeline: "+v("#wk-time"),"Funding: "+v("#wk-fund"),v("#wk-have")?"What they have: "+v("#wk-have"):"","","About the project: "+v("#wk-body"),"","How to reach me: "+v("#wk-reach")].filter((x,i,a)=>x!==""||i===6||i===8).join("\n");
+  try{await submitToQueue({kind:"contact",title:"Consulting inquiry: "+v("#wk-org"),body,by:v("#wk-name"),uid:me||null});
+    ["#wk-have","#wk-body"].forEach(id=>$(id).value="");msg.textContent="Thank you. Your message was sent, and I'll be in touch."}catch(x){err.textContent=x&&x.message?x.message:errMsg(x)}btn.disabled=false};
 $("#guide").innerHTML=GUIDE.map(g=>`<li>${esc(g)}</li>`).join("");
 $("#copyGuide").onclick=async()=>{try{await navigator.clipboard.writeText(GUIDE.map((g,i)=>(i+1)+". "+g).join("\n"));$("#copyMsg").textContent="Copied the questions."}catch(_){$("#copyMsg").textContent="Couldn't copy here; select the list above instead."}};
 
