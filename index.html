@@ -156,7 +156,10 @@ aside h2{font-size:24px;line-height:1.15;margin:0 0 4px}
 .memo small{display:block;color:var(--mute)}
 form{display:grid;gap:12px}
 label{display:grid;gap:4px;font-size:14px;font-weight:700}
-label.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+label.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.45;cursor:pointer}
+.ck input[type=checkbox]{flex:none;width:26px;height:26px;margin:0;accent-color:var(--red);cursor:pointer}
+#sf .ck{border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff}
+#sf .ck:has(input:checked){border-color:var(--red);background:#fdf0f0}
 input[type=text],input[type=number],select,textarea{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:130px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
