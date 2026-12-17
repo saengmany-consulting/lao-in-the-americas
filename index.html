@@ -1810,10 +1810,10 @@ async function adminAct(a,key,btn){const s=key?subByKey(key):null;A.msg="";A.err
   }catch(x){const m=x&&x.message?x.message:errMsg(x);if(A.edit&&$("#e-err")){$("#e-err").textContent=m;if(btn)btn.disabled=false;return}A.err=m}
   if(btn)btn.disabled=false;renderAdmin(true)}
 
-function renderAdmin(force){const el=$("#adminBody");if(!force&&((A.edit&&$("#editor"))||(A.rej&&$("#rejNote"))))return;
+function renderAdmin(force){const el=$("#adminBody");if(!force&&((A.edit&&$("#editor"))||(A.rej&&$("#rejNote"))||(A.tab==="harvest"&&$("#hvRoot"))))return;
   if(!canEdit){el.innerHTML=`<div class="callout prose"><b>This area is for the archive's editors.</b> If you help run Lao in the Americas, ask the archive's owner to add your email as an editor, then sign in again.</div>`;$("#admTabs").innerHTML="";return}
   const subs=allSubs(),cnt=st=>subs.filter(x=>(x.status||"pending")===st).length,hidden=S.all.filter(x=>x.hidden).length,comm=S.all.filter(x=>!isAdminRec(x)).length,wk=Date.now()-7*864e5,addedAt=x=>+x.added||+x.approved||0,nw=S.all.filter(x=>addedAt(x)>=wk).sort((a,b)=>addedAt(b)-addedAt(a));
-  $("#admTabs").innerHTML=[["queue",`Review queue${cnt("pending")?" ("+cnt("pending")+")":""}`],["new",`New this week${nw.length?" ("+nw.length+")":""}`],["records","Records"],["call","Story call & support link"],["guide","Guidelines"]].map(([k,l])=>`<button class="chip" type="button" data-tab="${k}" aria-pressed="${A.tab===k}">${l}</button>`).join("");
+  $("#admTabs").innerHTML=[["queue",`Review queue${cnt("pending")?" ("+cnt("pending")+")":""}`],["new",`New this week${nw.length?" ("+nw.length+")":""}`],["records","Records"],["call","Story call & support link"],["harvest","Harvesting Center"],["guide","Guidelines"]].map(([k,l])=>`<button class="chip" type="button" data-tab="${k}" aria-pressed="${A.tab===k}">${l}</button>`).join("");
   const top=`<div class="admstats"><div><b>${cnt("pending")}</b>waiting for review</div><div><b>${cnt("approved")}</b>approved</div><div><b>${S.all.length}</b>records on the site</div><div><b>${comm}</b>from the community</div><div><b>${hidden}</b>hidden</div></div>
     ${A.msg?`<p class="okmsg" role="status">${esc(A.msg)}${A.lastId&&S.all.some(x=>x.id===A.lastId)?` <a href="#i-${esc(A.lastId)}">View it</a>`:""}</p>`:""}${A.err?`<p class="err" role="alert">${esc(A.err)}</p>`:""}`;
   let body="";
@@ -1841,6 +1841,7 @@ function renderAdmin(force){const el=$("#adminBody");if(!force&&((A.edit&&$("#ed
     <p class="note" style="margin:0">To change the photo, edit a record under Records and tick “Story call photo”.</p>
     <label>Donation or subscription link (shown on the Support buttons; starts with https://)<input id="c-donate" maxlength="300" value="${esc(SET.donateUrl||"")}" placeholder="https://"></label>
     <div class="acts"><button class="btn primary" type="button" data-a="savecall">Save story call</button></div></article>`}
+  else if(A.tab==="harvest"){body=`<div id="hvRoot"></div>`}
   else body=`<div class="prose admguide"><h3>Before you approve</h3><ol>
     <li><b>Consent.</b> Personal stories need the storyteller's agreement. If the consent box wasn't checked, or the story is about someone else who may not know, ask before publishing.</li>
     <li><b>Privacy.</b> Remove home addresses, phone numbers, emails, immigration or legal status, health details and anything else about private people that they wouldn't want public. Use first names when in doubt.</li>
@@ -1850,7 +1851,7 @@ function renderAdmin(force){const el=$("#adminBody");if(!force&&((A.edit&&$("#ed
     <li><b>Tone.</b> Don't publish hateful, harassing or sales content. Hard history is welcome; cruelty isn't.</li></ol>
     <h3>Removal requests</h3><p>Act on these first. Hide the record right away, then talk with the person. A storyteller can always ask to have their story taken down.</p>
     <h3>Who can send things in</h3><p>Anyone who signs in with an email address can send stories, photos, books, films, events, memories, corrections and removal requests. Everyone can browse without signing in. <b>Editors</b> see this admin area and can approve, edit, hide and delete. To add an editor, add their email to the <code>archive_editors</code> table in Supabase.</p></div>`;
-  $("#adminBody").innerHTML=top+body}
+  $("#adminBody").innerHTML=top+body;if(A.tab==="harvest"&&window.__harvestMount)window.__harvestMount($("#hvRoot"))}
 $("#v-admin").addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){A.tab=t.dataset.tab;A.edit=null;A.rej=null;A.del=null;A.msg="";A.err="";renderAdmin(true);return}
   const f=e.target.closest("[data-qf]");if(f){A.filter=f.dataset.qf;A.del=null;renderAdmin();return}
   const b=e.target.closest("[data-a]");if(b)adminAct(b.dataset.a,b.dataset.k,b)});
@@ -1878,5 +1879,6 @@ if(C?.use){
 }else{clearTimeout(timer);S.status="The archive can't be reached right now.";render();renderPanel()}
 }
 </script>
+<script src="/harvest-admin.js"></script>
 
 </body></html>
