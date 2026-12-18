@@ -10,6 +10,17 @@
 <link rel="canonical" href="https://laoarchive.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lao in the Americas">
+<!-- Google Analytics 4. Paste the Measurement ID (G-...) from analytics.google.com below. It only loads on laoarchive.org, so previews and local copies are not counted. -->
+<script>
+window.GA_ID="G-XXXXXXXXXX";
+(function(){var id=window.GA_ID;if(!/^G-[A-Z0-9]{4,}$/.test(id)||id==="G-XXXXXXXXXX"||!/(^|\.)laoarchive\.org$/.test(location.hostname))return;
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+window.gtag("js",new Date());window.gtag("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});})();
+/* The site changes pages with #hash links, so each view is sent as its own page (/learn, /library, /s-story-id ...). Editor-only pages are not counted. */
+var GA_NAMES={home:"Home",map:"Map",learn:"Learn",teach:"Teach",library:"Library",voices:"Voices",support:"Support the Archive",collections:"Collections",col:"Collection",item:"Item",about:"About",mine:"My submissions"},GA_LAST=null;
+function gaView(v,h){if(!window.gtag||v==="admin"||h===GA_LAST)return;GA_LAST=h;var p="/"+h;window.gtag("event","page_view",{page_location:location.origin+p,page_path:p,page_title:(GA_NAMES[v]||v)+" · Lao in the Americas"})}
+</script>
 </head><body>
 <style>
 /* VOICE community archive, editorial and warm, like a museum's digital archive
@@ -757,6 +768,7 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 
       <h2 id="ab-privacy">Privacy</h2>
       <p>To send a story you sign in with your email address, using a one-time link instead of a password. We use your email only to sign you in and to link your submissions to you, so you can follow them under My submissions. Only the archive's editors can see it. We don't sell or share anything you send. Pending submissions are visible only to you and the editors.</p>
+      <p>To understand how the archive is used, we count visits with Google Analytics: which pages are read, roughly where visitors are (country or city), and what device they use. It doesn't tell us who you are, and we have turned off Google's advertising features. Your email and anything you submit are never sent to Google Analytics.</p>
 
       <h2 id="ab-contact">Contact the editors</h2>
       <p>Questions, corrections, takedown requests or ideas for partnerships: send a message here. Only the editors can read it.</p>
@@ -1133,7 +1145,7 @@ function route(){const h=location.hash.slice(1);let v="home";
   const nv=({col:"library",item:"library",collections:"library",home:""})[v]??v;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===nv));
   if(v!=="admin"){A.msg="";A.err=""}
   if(v==="library"||v==="voices"){$("#lq").value=S.lib.q;$("#lsort").value=S.lib.sort}
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);gaView(v,h);
   if(v==="map"){requestAnimationFrame(()=>{fit();drawTl();if(S.mode==="tour")flyTour()});const m=h.match(/^s-([A-Za-z0-9-]+)$/);if(m&&S.stories.some(x=>x.id===m[1])&&S.sel!==m[1])openStory(m[1],true)}
   render()}
 addEventListener("hashchange",route);
