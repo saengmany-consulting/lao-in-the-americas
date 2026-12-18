@@ -19,10 +19,10 @@ function gaTitle(h,v){v=v||(!h?"home":/^(s|t)-/.test(h)?"map":/^i-/.test(h)?"ite
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
 /* The first page view is sent by Google when the page loads; give it the real page (/learn, /s-story-id ...) so it isn't counted as "/". */
-var h=location.hash.slice(1);GA_LAST=h;
-window.gtag("js",new Date());window.gtag("config",id,{page_location:location.origin+"/"+h,page_title:gaTitle(h),allow_google_signals:false,allow_ad_personalization_signals:false});})();
+var h=location.hash.slice(1);GA_LAST=h;window.gtag("set",{page_location:location.origin+"/"+h,page_title:gaTitle(h)});
+window.gtag("js",new Date());window.gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false});})();
 /* The site changes pages with #hash links, so each later view is sent as its own page. Editor-only pages are not counted. */
-function gaView(v,h){if(!window.gtag||v==="admin"||h===GA_LAST)return;GA_LAST=h;var p="/"+h;window.gtag("event","page_view",{page_location:location.origin+p,page_path:p,page_title:gaTitle(h,v)})}
+function gaView(v,h){if(!window.gtag||v==="admin"||h===GA_LAST)return;GA_LAST=h;window.gtag("set",{page_location:location.origin+"/"+h,page_title:gaTitle(h,v)});window.gtag("event","page_view")}
 </script>
 </head><body>
 <style>
