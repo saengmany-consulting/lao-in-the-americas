@@ -454,6 +454,8 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 
 /* ---- MDL-style menus (redesign-mdl-menus) ---- */
 html{scroll-padding-top:130px}
+.citeslot .cite{margin-top:28px;border-top:0;padding-top:0}
+.citeslot .cite h2{font-size:clamp(26px,3vw,34px)}
 @media(max-width:1279px){.nsupport .nl-long{display:none}.nsupport .nl-short{display:inline}}
 .logo span>span{white-space:nowrap}
 @media(max-width:780px){.navrow nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.navrow nav>*{flex:none}.navrow .nsep{display:none}}
@@ -846,7 +848,7 @@ aside{top:128px;max-height:calc(100vh - 144px)}
 <div id="v-about" data-view hidden>
   <div class="chead" style="--c:#0e3a71"><div class="wrap"><a href="#">← Home</a><h1><span data-i18n="about.h1">About Lao in the Americas</span></h1><p data-i18n="about.lede">Who we are, what we collect, how records are made, and how your stories are protected.</p></div></div>
   <section class="band"><div class="wrap aboutgrid">
-    <nav class="toc" aria-label="On this page"><a href="#about" data-jump="ab-about">About</a><a href="#about" data-jump="ab-collect">What we collect</a><a href="#about" data-jump="ab-records">How records are made</a><a href="#about" data-jump="ab-rights">Consent, rights &amp; takedowns</a><a href="#about" data-jump="ab-privacy">Privacy</a><a href="#about" data-jump="ab-contact">Contact the editors</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#about" data-jump="ab-about">About</a><a href="#about" data-jump="ab-collect">What we collect</a><a href="#about" data-jump="ab-records">How records are made</a><a href="#about" data-jump="ab-rights">Consent, rights &amp; takedowns</a><a href="#about" data-jump="ab-cite">How to cite</a><a href="#about" data-jump="ab-privacy">Privacy</a><a href="#about" data-jump="ab-contact">Contact the editors</a></nav>
     <div class="prose aboutbody">
       <h2 id="ab-about">About the archive</h2>
       <p>Lao in the Americas is a digital archive of ethnic Lao life in the United States, Canada and South America: how families came, and the communities they have built since. It brings together family stories, writing and photographs shared by Lao people themselves, alongside news, books, films, research and archive records held by libraries and other institutions.</p>
@@ -877,6 +879,8 @@ aside{top:128px;max-height:calc(100vh - 144px)}
         <li><b>Records about other people's work.</b> Summaries point to work owned by its creators and the institutions that hold it. To reuse that work, ask its owner.</li>
       </ul>
 
+      <div id="ab-cite" class="citeslot"></div>
+
       <h2 id="ab-privacy">Privacy</h2>
       <p>To send a story you sign in with your email address, using a one-time link instead of a password. We use your email only to sign you in and to link your submissions to you, so you can follow them under My submissions. Only the archive's editors can see it. We don't sell or share anything you send. Pending submissions are visible only to you and the editors.</p>
       <p>To understand how the archive is used, we count visits with Google Analytics: which pages are read, roughly where visitors are (country or city), and what device they use. It doesn't tell us who you are, and we have turned off Google's advertising features. Your email and anything you submit are never sent to Google Analytics.</p>
@@ -906,7 +910,7 @@ aside{top:128px;max-height:calc(100vh - 144px)}
   <section class="band"><div class="wrap" id="mineBody"></div></section>
 </div>
 
-<footer><div class="wrap fmenus" id="footMenus"></div><div class="wrap cite" id="citeBox" aria-labelledby="citeH"></div></footer>
+<footer><div class="wrap fmenus" id="footMenus"></div><div class="wrap" id="footCite"><div class="cite" id="citeBox" aria-labelledby="citeH"></div></div></footer>
 
 <script>
 /* MDL-style menus: one list drives the header dropdowns, the footer and the "Take part" band */
@@ -917,7 +921,7 @@ var M=[
   ["How records are made","Where records come from and who checks them",{v:"about",sec:"ab-records"}],
   ["Consent, rights & takedowns","Who owns what, and how to remove something",{v:"about",sec:"ab-rights"}],
   ["Privacy","What we keep and why",{v:"about",sec:"ab-privacy"}],
-  ["How to cite","Chicago, APA and MLA",{v:"",sec:"citeBox",here:1}],
+  ["How to cite","Chicago, APA and MLA",{v:"about",sec:"ab-cite"}],
   ["Work with me","Help for groups building their own archive",{v:"work"}],
   ["Contact the editors","Questions and corrections",{v:"about",sec:"ab-contact"}]]},
  {k:"involved",t:"Get Involved",c:"#e54a4d",p:"Add to the record and help it grow.",i:[
@@ -1584,7 +1588,7 @@ $("#terms").innerHTML=TERMS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</
 wireTeach();renderTeach();
 const SITE_URL="https://laoarchive.org/",SITE_NAME="Lao in the Americas",SITE_YEAR="2026";
 let CITES=[];
-function updateCite(){const box=$("#citeBox");if(!box)return;const now=new Date(),mo=now.toLocaleString("en-US",{month:"long"}),moS=now.toLocaleString("en-US",{month:"short"}),d=now.getDate(),y=now.getFullYear();
+function updateCite(){const box=$("#citeBox");if(!box)return;{const slot=S.view==="about"?$("#ab-cite"):$("#footCite");if(slot&&box.parentNode!==slot)slot.appendChild(box);box.hidden=!(S.view==="about"||S.view==="item")}const now=new Date(),mo=now.toLocaleString("en-US",{month:"long"}),moS=now.toLocaleString("en-US",{month:"short"}),d=now.getDate(),y=now.getFullYear();
   const rec=S.view==="item"?(S.all.find(x=>x.id===S.item)||null):null,t=rec?String(rec.title||"Untitled"):"",kind=rec?(TMAP[typeOf(rec)]||["","Record"])[1]:"",U=rec?SITE_URL+"#i-"+rec.id:SITE_URL;
   CITES=rec?[["Chicago",`${SITE_NAME}. “${t}.” ${kind}. Accessed ${mo} ${d}, ${y}. ${U}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${t} [${kind}]. Retrieved ${mo} ${d}, ${y}, from ${U}`],["MLA",`“${t}.” ${SITE_NAME}, ${SITE_YEAR}, ${U}. Accessed ${d} ${moS}. ${y}.`]]
     :[["Chicago",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}. Accessed ${mo} ${d}, ${y}. ${U}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${SITE_NAME}: A digital archive of Lao life in the Americas. Retrieved ${mo} ${d}, ${y}, from ${U}`],["MLA",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}, ${U}. Accessed ${d} ${moS}. ${y}.`]];
@@ -2059,7 +2063,7 @@ function renderMine(){const el=$("#mineBody");
   el.innerHTML=mySubs.length?`<div class="qlist">${[...mySubs].sort((a,b)=>(+b.submitted||0)-(+a.submitted||0)).map(s=>subCard(s,false)).join("")}</div>`:`<p class="note">You haven't sent anything yet.</p><p><button class="btn primary" type="button" data-add="story">Share your story</button></p>`}
 
 /* ---------- data ---------- */
-renderLearn();route();renderPanel();
+renderLearn();route();renderPanel();updateCite();
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&/\/_blob\//.test(t.src||"")){t.style.visibility="hidden"}},true);
 const C=window.archiveApp;
 const timer=setTimeout(()=>{if(!S.stories.length){S.status="The shared archive can't be reached yet. Stories will appear when it connects.";render();if(S.view==="map")renderPanel()}},10000);
