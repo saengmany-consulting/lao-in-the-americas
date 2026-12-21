@@ -454,6 +454,11 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 
 /* ---- MDL-style menus (redesign-mdl-menus) ---- */
 html{scroll-padding-top:130px}
+.ddh{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:10px 10px 2px}
+.ddp.wide{width:min(620px,92vw);display:grid;grid-template-columns:1fr 1fr;column-gap:8px;grid-auto-flow:dense}
+.ddp.wide>p{grid-column:1/-1}
+@media(max-width:980px){.ddp.wide{grid-template-columns:1fr}}
+.fmenus .ddh{margin:10px 0 2px;color:var(--mute)}
 nav a[aria-current]:not(.ddp a){background:var(--indigo);color:#fff}
 .citeslot .cite{margin-top:28px;border-top:0;padding-top:0}
 .citeslot .cite h2{font-size:clamp(26px,3vw,34px)}
@@ -526,9 +531,8 @@ aside{top:128px;max-height:calc(100vh - 144px)}
       <a href="#voices" data-v="voices" data-i18n="nav.voices">Voices</a>
       <a href="#library" data-v="library" data-i18n="nav.library">Archive</a>
       <a href="#map" data-v="map" data-i18n="nav.map">Map</a>
-      <a href="#learn" data-v="learn" data-i18n="nav.learn">Learn</a>
-      <a href="#teach" data-v="teach" data-i18n="nav.teach">Teach</a>
       <span class="nsep" aria-hidden="true"></span>
+      <div class="dd" data-menu="resources"></div>
       <div class="dd" data-menu="about"></div>
       <div class="dd" data-menu="involved"></div>
       <div class="dd" data-menu="projects"></div>
@@ -742,7 +746,7 @@ aside{top:128px;max-height:calc(100vh - 144px)}
     <div class="bar" id="lawf" role="group" aria-label="Filter laws by place" style="margin-bottom:8px"></div>
     <div id="laws"></div>
   </div></section>
-  <section class="band" style="background:var(--panel)"><div class="wrap">
+  <section class="band" style="background:var(--panel)" id="whoSec"><div class="wrap">
     <div class="shead"><div><h2>Who this archive is about</h2><p>This archive centers Lao people, the lowland Lao, mostly Theravada Buddhist and speaking Lao, and their families across the Americas. Laos is home to many peoples, and Hmong, Iu Mien, Khmu, Tai Dam and others have rich histories and archives of their own. Shared chapters such as the war and the camps appear here as part of Lao history.</p></div></div>
   </div></section>
   <section class="band"><div class="wrap">
@@ -754,7 +758,7 @@ aside{top:128px;max-height:calc(100vh - 144px)}
 <!-- TEACH -->
 <div id="v-teach" data-view hidden>
   <div class="chead" style="--c:#188b50"><div class="wrap"><a href="#">← Home</a><h1>Teach</h1><p>Ready-to-teach units on Lao history in the Americas for every level, from kindergarten to college. Each lesson links to the records in this archive.</p></div></div>
-  <section class="band"><div class="wrap">
+  <section class="band" id="lessonsSec"><div class="wrap">
     <div class="callout prose" style="margin-bottom:24px"><b>Before you start.</b> Some records describe war, displacement, hate crimes and deportation. Students in your class may have family connections to these events. Let students choose how much to share, never require a personal story, and preview records before assigning them.</div>
     <div class="bar gradebar" id="gradeBar" role="group" aria-label="Choose a grade level"></div>
     <div id="unitBox"></div>
@@ -917,6 +921,21 @@ aside{top:128px;max-height:calc(100vh - 144px)}
 /* MDL-style menus: one list drives the header dropdowns, the footer and the "Take part" band */
 (function(){
 var M=[
+ {k:"resources",t:"Resources",c:"#188b50",p:"History to read and lessons to teach.",i:[
+  ["#h","Learn"],
+  ["A guided history","Ten chapters, from ancient Laos to today",{v:"learn"}],
+  ["Timeline: the war in Laos","1945–1975, year by year",{v:"learn",sec:"warSec"}],
+  ["Laws & policies","The decisions that shaped Lao lives",{v:"learn",sec:"lawsSec"}],
+  ["Who this archive is about","Lao people and the peoples of Laos",{v:"learn",sec:"whoSec"}],
+  ["Key terms","From Pi Mai to parole",{v:"learn",sec:"terms"}],
+  ["#h","Teach"],
+  ["Lessons for every grade","K–12 and college units",{v:"teach",sec:"lessonsSec"}],
+  ["Grades K–2","Families, homes and celebrations",{v:"teach",sec:"lessonsSec",grade:"k2"}],
+  ["Grades 3–5","Leaving, arriving and building community",{v:"teach",sec:"lessonsSec",grade:"35"}],
+  ["Grades 6–8","The war, the journey and starting over",{v:"teach",sec:"lessonsSec",grade:"68"}],
+  ["Grades 9–12","Policy, media, justice and belonging",{v:"teach",sec:"lessonsSec",grade:"912"}],
+  ["College","Archives, memory and the Lao diaspora",{v:"teach",sec:"lessonsSec",grade:"col"}],
+  ["Oral history interview guide","Questions for interviewing an elder",{v:"teach",sec:"guide"}]]},
  {k:"about",t:"About",c:"#0e3a71",p:"Who we are and how the archive works.",i:[
   ["About the archive","Mission, founder and what we collect",{v:"about",sec:"ab-about"}],
   ["How records are made","Where records come from and who checks them",{v:"about",sec:"ab-records"}],
@@ -936,10 +955,6 @@ var M=[
  {k:"projects",t:"Projects",c:"#eeab25",p:"Ways to explore beyond search.",i:[
   ["Map & timeline","Every record pinned to a place and a year",{v:"map"}],
   ["Tours","Numbered routes across the globe",{v:"tours"}],
-  ["Learn: a guided history","",{v:"learn",f:1}],
-  ["Teach with the archive","",{v:"teach",f:1}],
-  ["Timeline of the war in Laos","1945–1975, year by year",{v:"learn",sec:"warSec"}],
-  ["Laws & policies","The decisions that shaped Lao lives",{v:"learn",sec:"lawsSec"}],
   ["Collections","Records grouped by kind and partner",{v:"collections"}],
   ["Explore by region","United States, Canada, South America",{v:"",sec:"regionSec"}]]},
  {k:"standards",t:"Standards & Best Practices",c:"#156ace",p:"Guides for recording and describing Lao history well.",i:[
@@ -955,29 +970,29 @@ var M=[
   ["Glossary","Key terms",{v:"standards",sec:"std-gloss"}]]}
 ];
 function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function link(it,inner){var o=it[2];
+function link(it,inner){if(it[0]==="#h")return '<span class="ddh">'+esc(it[1])+'</span>';var o=it[2];
  if(o.add)return '<button type="button" data-add="'+o.add+'">'+inner+'</button>';
  if(o.help)return '<button type="button" data-helplist>'+inner+'</button>';
  var cur=(!o.sec&&o.v)?' data-v="'+o.v+'"':'';
- return '<a href="#'+o.v+'"'+cur+(o.sec?' data-sec="'+o.sec+'"'+(o.here?' data-here="1"':''):'')+'>'+inner+'</a>'}
+ return '<a href="#'+o.v+'"'+cur+(o.sec?' data-sec="'+o.sec+'"'+(o.here?' data-here="1"':''):'')+(o.grade?' data-grade-go="'+o.grade+'"':'')+'>'+inner+'</a>'}
 M.forEach(function(m){var d=document.querySelector('.dd[data-menu="'+m.k+'"]');if(!d)return;
- d.innerHTML='<button class="ddb" type="button" aria-expanded="false" aria-controls="dd-'+m.k+'">'+esc(m.t)+'</button><div class="ddp" id="dd-'+m.k+'" style="--c:'+m.c+'" hidden><p>'+esc(m.p)+'</p>'+m.i.filter(function(it){return !it[2].f}).map(function(it){return link(it,'<b>'+esc(it[0])+'</b><small>'+esc(it[1])+'</small>')}).join("")+'</div>'});
+ d.innerHTML='<button class="ddb" type="button" aria-expanded="false" aria-controls="dd-'+m.k+'">'+esc(m.t)+'</button><div class="ddp'+(m.k==="resources"?" wide":"")+'" id="dd-'+m.k+'" style="--c:'+m.c+'" hidden><p>'+esc(m.p)+'</p>'+m.i.filter(function(it){return !(it[2]&&it[2].f)}).map(function(it){return (it[0]==="#h"?'</div><div class="ddcol">'+link(it):link(it,'<b>'+esc(it[0])+'</b><small>'+esc(it[1])+'</small>'))}).join("").replace(/^<\/div>/,'')+(m.i[0][0]==="#h"?'</div>':'')+'</div>'});
 var fm=document.getElementById("footMenus");if(fm)fm.innerHTML=M.map(function(m){return '<div><b>'+esc(m.t)+'</b>'+m.i.map(function(it){return link(it,esc(it[0]))}).join("")+'</div>'}).join("");
 var tp=null;if(tp)tp.innerHTML=M.slice(1).map(function(m){return '<div class="tp" style="--c:'+m.c+'"><h3>'+esc(m.k==="involved"?"Get involved":m.k==="standards"?"Standards & best practices":m.t)+'</h3><p>'+esc(m.p)+'</p>'+m.i.slice(0,5).map(function(it){return link(it,esc(it[0])+" →")}).join("")+'</div>'}).join("");
 function closeAll(ex){document.querySelectorAll(".ddb[aria-expanded=true]").forEach(function(b){if(b!==ex){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})}
-function goSec(id){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
+function goSec(id,g){if(g){var gb=document.querySelector('#gradeBar [data-grade="'+g+'"]');if(gb)gb.click()}var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
 document.addEventListener("click",function(e){
  var b=e.target.closest(".ddb");
  if(b){var open=b.getAttribute("aria-expanded")==="true";closeAll(b);b.setAttribute("aria-expanded",open?"false":"true");document.getElementById(b.getAttribute("aria-controls")).hidden=open;return}
  if(!e.target.closest(".ddp"))closeAll();else if(e.target.closest("a,button"))closeAll();
  var a=e.target.closest("a[data-sec]");if(!a)return;
  e.preventDefault();var v=(a.getAttribute("href")||"#").slice(1);
- if(a.dataset.here||location.hash.slice(1)===v)goSec(a.dataset.sec);
- else{location.hash=v;setTimeout(function(){goSec(a.dataset.sec)},150)}
+ if(a.dataset.here||location.hash.slice(1)===v)goSec(a.dataset.sec,a.dataset.gradeGo);
+ else{location.hash=v;setTimeout(function(){goSec(a.dataset.sec,a.dataset.gradeGo)},150)}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector(".ddb[aria-expanded=true]");closeAll();if(o)o.focus()}});
 function mark(){document.querySelectorAll(".dd").forEach(function(d){var v=location.hash.slice(1),k=d.dataset.menu;
- var on=(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="collections"||/^c-/.test(v)))||(k==="standards"&&v==="standards");
+ var on=(k==="resources"&&(v==="learn"||v==="teach"))||(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="collections"||/^c-/.test(v)))||(k==="standards"&&v==="standards");
  d.classList.toggle("cur",on)})}
 addEventListener("hashchange",function(){setTimeout(mark,0)});mark();
 })();
