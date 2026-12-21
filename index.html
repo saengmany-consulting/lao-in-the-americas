@@ -454,6 +454,7 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 
 /* ---- MDL-style menus (redesign-mdl-menus) ---- */
 html{scroll-padding-top:130px}
+@media(max-width:1279px){.nsupport .nl-long{display:none}.nsupport .nl-short{display:inline}}
 .logo span>span{white-space:nowrap}
 @media(max-width:780px){.navrow nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.navrow nav>*{flex:none}.navrow .nsep{display:none}}
 aside{top:128px;max-height:calc(100vh - 144px)}
@@ -522,12 +523,14 @@ aside{top:128px;max-height:calc(100vh - 144px)}
       <a href="#voices" data-v="voices" data-i18n="nav.voices">Voices</a>
       <a href="#library" data-v="library" data-i18n="nav.library">Archive</a>
       <a href="#map" data-v="map" data-i18n="nav.map">Map</a>
+      <a href="#learn" data-v="learn" data-i18n="nav.learn">Learn</a>
+      <a href="#teach" data-v="teach" data-i18n="nav.teach">Teach</a>
       <span class="nsep" aria-hidden="true"></span>
       <div class="dd" data-menu="about"></div>
       <div class="dd" data-menu="involved"></div>
       <div class="dd" data-menu="projects"></div>
       <div class="dd" data-menu="standards"></div>
-      <a href="#support" data-v="support" class="nsupport">Support the Archive</a>
+      <a href="#support" data-v="support" class="nsupport" aria-label="Support the Archive"><span class="nl-long">Support the Archive</span><span class="nl-short" aria-hidden="true">Support</span></a>
       <a href="#admin" data-v="admin" id="navAdmin" hidden>Admin<span id="qn" hidden></span></a>
     </nav>
   </div>
@@ -604,18 +607,6 @@ aside{top:128px;max-height:calc(100vh - 144px)}
       <button class="btn navy" type="button" id="callBtn" data-add="story" data-kw="first winter">Answer the call</button>
     </div>
     <div class="ph" id="callPh"></div>
-  </div></section>
-  <section class="sec tint" id="takePart"><div class="wrap">
-    <div class="sh"><div><h2>Take part</h2><p>Add to the record, explore it in new ways, and help keep Lao history well described.</p></div></div>
-    <div class="takepart" id="takePartGrid"></div>
-  </div></section>
-  <section class="sec"><div class="wrap supportbox">
-    <div><span class="kick" style="font-size:13px;font-weight:800;color:var(--red)">Free for everyone</span><h2 style="color:var(--indigo);margin:6px 0 10px">Support the archive</h2><p style="font-size:18px;line-height:1.55;margin:0;max-width:62ch">Lao in the Americas is free for everyone, and it is built and maintained in my spare time. I'm committed to keeping it donation-based for all readers, researchers, educators, and the families who share their stories. If this archive matters to you, you can help keep it going.</p></div>
-    <div class="bar"><a class="btn primary" data-donate href="#" target="_blank" rel="noopener" hidden>Become a paid subscriber</a><a class="btn" href="#support">Why it's free</a></div>
-  </div></section>
-  <section class="sec"><div class="wrap ldoors">
-    <a class="ldoor" href="#learn" style="background:var(--blue)"><b>Learn</b><span>A guided history in ten chapters, the laws that shaped Lao lives, and key terms.</span><span>Start reading →</span></a>
-    <a class="ldoor" href="#teach" style="background:var(--green)"><b>Teach</b><span>Lessons, primary sources and an oral history guide.</span><span>For educators →</span></a>
   </div></section>
 </div>
 
@@ -935,12 +926,12 @@ var M=[
   ["This season's story call","My first winter",{v:"",sec:"callSec"}],
   ["Help improve the archive","Add a missing date, place or source",{help:1}],
   ["Share a collection","For community groups and institutions",{v:"about",sec:"ab-contact"}],
-  ["Teach with the archive","Lessons and an oral history guide",{v:"teach"}],
   ["Support the archive","Keep it free for everyone",{v:"support"}]]},
  {k:"projects",t:"Projects",c:"#eeab25",p:"Ways to explore beyond search.",i:[
   ["Map & timeline","Every record pinned to a place and a year",{v:"map"}],
   ["Tours","Numbered routes across the globe",{v:"tours"}],
-  ["Learn: a guided history","Ten chapters, from ancient Laos to today",{v:"learn"}],
+  ["Learn: a guided history","",{v:"learn",f:1}],
+  ["Teach with the archive","",{v:"teach",f:1}],
   ["Timeline of the war in Laos","1945–1975, year by year",{v:"learn",sec:"warSec"}],
   ["Laws & policies","The decisions that shaped Lao lives",{v:"learn",sec:"lawsSec"}],
   ["Collections","Records grouped by kind and partner",{v:"collections"}],
@@ -964,9 +955,9 @@ function link(it,inner){var o=it[2];
  var cur=(!o.sec&&o.v)?' data-v="'+o.v+'"':'';
  return '<a href="#'+o.v+'"'+cur+(o.sec?' data-sec="'+o.sec+'"'+(o.here?' data-here="1"':''):'')+'>'+inner+'</a>'}
 M.forEach(function(m){var d=document.querySelector('.dd[data-menu="'+m.k+'"]');if(!d)return;
- d.innerHTML='<button class="ddb" type="button" aria-expanded="false" aria-controls="dd-'+m.k+'">'+esc(m.t)+'</button><div class="ddp" id="dd-'+m.k+'" style="--c:'+m.c+'" hidden><p>'+esc(m.p)+'</p>'+m.i.map(function(it){return link(it,'<b>'+esc(it[0])+'</b><small>'+esc(it[1])+'</small>')}).join("")+'</div>'});
+ d.innerHTML='<button class="ddb" type="button" aria-expanded="false" aria-controls="dd-'+m.k+'">'+esc(m.t)+'</button><div class="ddp" id="dd-'+m.k+'" style="--c:'+m.c+'" hidden><p>'+esc(m.p)+'</p>'+m.i.filter(function(it){return !it[2].f}).map(function(it){return link(it,'<b>'+esc(it[0])+'</b><small>'+esc(it[1])+'</small>')}).join("")+'</div>'});
 var fm=document.getElementById("footMenus");if(fm)fm.innerHTML=M.map(function(m){return '<div><b>'+esc(m.t)+'</b>'+m.i.map(function(it){return link(it,esc(it[0]))}).join("")+'</div>'}).join("");
-var tp=document.getElementById("takePartGrid");if(tp)tp.innerHTML=M.slice(1).map(function(m){return '<div class="tp" style="--c:'+m.c+'"><h3>'+esc(m.k==="involved"?"Get involved":m.k==="standards"?"Standards & best practices":m.t)+'</h3><p>'+esc(m.p)+'</p>'+m.i.slice(0,5).map(function(it){return link(it,esc(it[0])+" →")}).join("")+'</div>'}).join("");
+var tp=null;if(tp)tp.innerHTML=M.slice(1).map(function(m){return '<div class="tp" style="--c:'+m.c+'"><h3>'+esc(m.k==="involved"?"Get involved":m.k==="standards"?"Standards & best practices":m.t)+'</h3><p>'+esc(m.p)+'</p>'+m.i.slice(0,5).map(function(it){return link(it,esc(it[0])+" →")}).join("")+'</div>'}).join("");
 function closeAll(ex){document.querySelectorAll(".ddb[aria-expanded=true]").forEach(function(b){if(b!==ex){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})}
 function goSec(id){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
 document.addEventListener("click",function(e){
@@ -980,7 +971,7 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector(".ddb[aria-expanded=true]");closeAll();if(o)o.focus()}});
 function mark(){document.querySelectorAll(".dd").forEach(function(d){var v=location.hash.slice(1),k=d.dataset.menu;
- var on=(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&(v==="teach"||v==="support"))||(k==="projects"&&(v==="learn"||v==="map"||v==="tours"||v==="collections"||/^c-|^t-/.test(v)))||(k==="standards"&&v==="standards");
+ var on=(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="map"||v==="tours"||v==="collections"||/^c-|^t-/.test(v)))||(k==="standards"&&v==="standards");
  d.classList.toggle("cur",on)})}
 addEventListener("hashchange",function(){setTimeout(mark,0)});mark();
 })();
