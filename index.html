@@ -13,7 +13,7 @@
 <!-- Google Analytics 4. Paste the Measurement ID (G-...) from analytics.google.com below. It only loads on laoarchive.org, so previews and local copies are not counted. -->
 <script>
 window.GA_ID="G-N6DZFJWVWX";
-var GA_NAMES={home:"Home",map:"Map",learn:"Learn",teach:"Teach",library:"Library",voices:"Voices",support:"Support the Archive",collections:"Collections",col:"Collection",item:"Item",about:"About",mine:"My submissions",admin:"Editors"},GA_LAST=null;
+var GA_NAMES={home:"Home",standards:"Standards & Best Practices",map:"Map",learn:"Learn",teach:"Teach",library:"Library",voices:"Voices",support:"Support the Archive",collections:"Collections",col:"Collection",item:"Item",about:"About",mine:"My submissions",admin:"Editors"},GA_LAST=null;
 function gaTitle(h,v){v=v||(!h?"home":/^(s|t)-/.test(h)?"map":/^i-/.test(h)?"item":/^c-/.test(h)?"col":h==="tours"?"map":h);return (GA_NAMES[v]||v)+" · Lao in the Americas"}
 (function(){var id=window.GA_ID;if(!/^G-[A-Z0-9]{4,}$/.test(id)||id==="G-XXXXXXXXXX"||!/(^|\.)laoarchive\.org$/.test(location.hostname))return;
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
@@ -451,6 +451,62 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 .warl{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
 .lawlao{background:#fff;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px}
 @media(max-width:600px){.law{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* ---- MDL-style menus (redesign-mdl-menus) ---- */
+html{scroll-padding-top:130px}
+.citeslot .cite{margin-top:28px;border-top:0;padding-top:0}
+.citeslot .cite h2{font-size:clamp(26px,3vw,34px)}
+@media(max-width:1279px){.nsupport .nl-long{display:none}.nsupport .nl-short{display:inline}}
+.logo span>span{white-space:nowrap}
+@media(max-width:780px){.navrow nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.navrow nav>*{flex:none}.navrow .nsep{display:none}}
+aside{top:128px;max-height:calc(100vh - 144px)}
+.top .wrap.navrow{padding-block:0 8px;gap:4px 8px}
+.navrow nav{flex:1;align-items:center;gap:2px}
+.navrow .nsep{width:1px;height:22px;background:var(--line);margin:0 6px}
+.navrow .nsupport{margin-left:auto}
+.dd{position:relative}
+.ddb{font:inherit;font-weight:700;font-size:15px;padding:8px 12px;border-radius:8px;border:0;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.ddb::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.ddb[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.ddb:hover,.ddb[aria-expanded=true]{background:color-mix(in srgb,var(--indigo) 10%,transparent)}
+.dd.cur .ddb{background:var(--indigo);color:#fff}
+.ddp{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(340px,92vw);background:#fff;border:1px solid var(--line);border-top:5px solid var(--c,var(--indigo));border-radius:14px;box-shadow:0 14px 34px rgba(14,58,113,.16);padding:10px}
+.ddp p{margin:4px 8px 8px;font-size:14px;color:var(--mute);line-height:1.4}
+.ddp a,.ddp button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;cursor:pointer;color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:9px}
+.ddp a:hover,.ddp button:hover{background:var(--sea)}
+.ddp a[aria-current]{background:var(--sea)}
+.ddp b{display:block;font-size:15px;line-height:1.25}
+.ddp small{display:block;font-size:13px;color:var(--mute);line-height:1.35;font-weight:400}
+@media(min-width:981px) and (max-width:1480px){.logo span>span{display:block!important}}
+@media(max-width:980px){.navrow .nsupport{margin-left:0}.ddp{position:fixed;left:4vw;right:4vw;width:auto;top:auto;max-height:70vh;overflow:auto}}
+.takepart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.tp{background:#fff;border-radius:16px;padding:26px;border-top:6px solid var(--c);display:flex;flex-direction:column;gap:4px}
+.tp h3{margin:0;font-size:24px;color:var(--ink)}
+.tp>p{margin:0 0 10px;color:var(--mute);font-size:16px;line-height:1.5}
+.tp a,.tp button{font:inherit;font-weight:700;color:var(--indigo);text-decoration:none;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+.tp a:hover,.tp button:hover{color:var(--red)}
+.mapband{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.mapband .bar{margin-top:18px}
+.mapband ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--mute)}
+.mapband li{display:flex;align-items:center;gap:10px}
+.mapband li i{width:26px;height:8px;border-radius:4px;flex:none}
+@media(max-width:780px){.mapband{grid-template-columns:minmax(0,1fr)}}
+.fmenus{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px;padding-bottom:12px}
+.fmenus b{display:block;font-size:15px;margin-bottom:8px}
+.fmenus a,.fmenus button{display:block;font:inherit;font-size:14px;color:var(--mute);text-decoration:none;background:none;border:0;padding:3px 0;cursor:pointer;text-align:left}
+.fmenus a:hover,.fmenus button:hover{color:var(--indigo);text-decoration:underline}
+.stdgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+.stdgrid .toc{position:sticky;top:150px;display:grid;gap:2px}
+.stdgrid .toc a{text-decoration:none;padding:7px 10px;border-radius:8px;font-weight:700;font-size:15px}
+.stdgrid .toc a:hover{background:var(--sea)}
+.std{padding-block:8px 28px;border-top:1px solid var(--line)}
+.std:first-child{border-top:0}
+.std h2{color:var(--indigo);margin:18px 0 8px}
+.std .soon{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--gold) 30%,transparent);color:#6b4a00;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.rslist{display:grid;gap:10px;margin:14px 0}
+.rslist div{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rslist b{display:block}
+@media(max-width:780px){.stdgrid{grid-template-columns:minmax(0,1fr)}.stdgrid .toc{position:static;display:flex;flex-wrap:wrap}}
 </style>
 
 <header class="top">
@@ -459,21 +515,26 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38.5 C 13 30, 6.5 23, 6.5 15.5 A13.5 13.5 0 0 1 33.5 15.5 C 33.5 23, 27 30, 20 38.5Z" fill="#0e3a71"/><path d="M20 6.5 C 23.2 10, 23.2 16, 20 20.5 C 16.8 16, 16.8 10, 20 6.5Z" fill="#fff"/><path d="M20 20.5 C 15 19.5, 12 15.5, 12.2 10.8 C 16 12, 18.8 15.5, 20 20.5Z" fill="#fff"/><path d="M20 20.5 C 25 19.5, 28 15.5, 27.8 10.8 C 24 12, 21.2 15.5, 20 20.5Z" fill="#fff"/><path d="M12 22 C 15 24.2, 25 24.2, 28 22" fill="none" stroke="#eeab25" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span><b>Lao in the Americas</b><span>A digital archive · <span class="lao" lang="lo">ລາວໃນທະວີບອາເມລິກາ</span></span></span>
     </a>
+    <form class="hsearch2" id="hs2" role="search"><label for="hq2" style="position:absolute;left:-9999px">Search the archive</label><input id="hq2" type="search" placeholder="Search" data-i18n-ph="search.ph"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#545b7e" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+    <button class="chip langbtn" type="button" id="langBtn" lang="lo" aria-label="ພາສາລາວ / English" hidden>ລາວ</button>
+    <button class="chip" type="button" id="authBtn" data-signin hidden>Sign in</button>
+    <button class="btn primary" id="addBtn" type="button" data-add="story" data-i18n="btn.share">Share your story</button>
+  </div>
+  <div class="wrap navrow">
     <nav aria-label="Main">
       <a href="#voices" data-v="voices" data-i18n="nav.voices">Voices</a>
       <a href="#library" data-v="library" data-i18n="nav.library">Archive</a>
       <a href="#map" data-v="map" data-i18n="nav.map">Map</a>
       <a href="#learn" data-v="learn" data-i18n="nav.learn">Learn</a>
       <a href="#teach" data-v="teach" data-i18n="nav.teach">Teach</a>
-      <a href="#work" data-v="work">Work with me</a>
-      <a href="#about" data-v="about" data-i18n="nav.about">About</a>
-      <a href="#support" data-v="support" aria-label="Support the Archive"><span class="nl-long">Support the Archive</span><span class="nl-short" aria-hidden="true">Support</span></a>
+      <span class="nsep" aria-hidden="true"></span>
+      <div class="dd" data-menu="about"></div>
+      <div class="dd" data-menu="involved"></div>
+      <div class="dd" data-menu="projects"></div>
+      <div class="dd" data-menu="standards"></div>
+      <a href="#support" data-v="support" class="nsupport" aria-label="Support the Archive"><span class="nl-long">Support the Archive</span><span class="nl-short" aria-hidden="true">Support</span></a>
       <a href="#admin" data-v="admin" id="navAdmin" hidden>Admin<span id="qn" hidden></span></a>
     </nav>
-    <form class="hsearch2" id="hs2" role="search"><label for="hq2" style="position:absolute;left:-9999px">Search the archive</label><input id="hq2" type="search" placeholder="Search" data-i18n-ph="search.ph"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#545b7e" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
-    <button class="chip langbtn" type="button" id="langBtn" lang="lo" aria-label="ພາສາລາວ / English" hidden>ລາວ</button>
-    <button class="chip" type="button" id="authBtn" data-signin hidden>Sign in</button>
-    <button class="btn primary" id="addBtn" type="button" data-add="story" data-i18n="btn.share">Share your story</button>
   </div>
 </header>
 
@@ -511,7 +572,20 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
     <div class="sh"><div><h2 data-i18n="prompts.h2">Story prompts</h2><p data-i18n="prompts.p">Not sure where to begin? Pick a prompt, sit down with someone you love, and ask.</p></div></div>
     <div class="pgrid" id="promptsHome"></div>
   </div></section>
-  <section class="sec"><div class="wrap">
+  <section class="sec tint" id="mapSec"><div class="wrap mapband">
+    <div>
+      <h2 style="color:var(--indigo);font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;margin:0">The map and timeline</h2>
+      <p style="font-size:18px;line-height:1.55;color:var(--mute);margin:10px 0 0;max-width:56ch">Every story and record is pinned to a place and a year. Spin the globe from Laos and the camps to the Americas, filter by theme, and slide the timeline from 1950 to today.</p>
+      <div class="bar"><a class="btn primary" href="#map">Open the map</a><a class="btn" href="#tours">Take a tour</a></div>
+    </div>
+    <ul aria-label="Timeline eras">
+      <li><i style="background:#0e3a71"></i>Kingdom &amp; civil war</li>
+      <li><i style="background:#e54a4d"></i>US bombing of Laos</li>
+      <li><i style="background:#eeab25"></i>Exodus &amp; camps</li>
+      <li><i style="background:#156ace"></i>Resettlement &amp; community</li>
+    </ul>
+  </div></section>
+  <section class="sec" id="regionSec"><div class="wrap">
     <div class="sh"><div><h2 data-i18n="region.h2">Explore by region</h2></div></div>
     <div class="rtiles" id="regions3"></div>
   </div></section>
@@ -527,7 +601,7 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
     <div class="sh"><div><h2 data-i18n="help.h2">Help improve the archive</h2><p>These entries are missing a date, a place, a source or a detail to confirm. If you know it, send it in. An editor checks every correction before it appears.</p></div><button class="btn navy" type="button" data-helplist>See all <span id="helpN"></span> →</button></div>
     <div class="vgrid" id="helpHome"></div>
   </div></section>
-  <section class="sec call"><div class="wrap callgrid">
+  <section class="sec call" id="callSec"><div class="wrap callgrid">
     <div>
       <span class="kick" data-i18n="call.kick">This season's story call</span>
       <h2 id="callTitle">My first winter</h2>
@@ -536,13 +610,49 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
     </div>
     <div class="ph" id="callPh"></div>
   </div></section>
-  <section class="sec tint"><div class="wrap supportbox">
-    <div><span class="kick" style="font-size:13px;font-weight:800;color:var(--red)">Free for everyone</span><h2 style="color:var(--indigo);margin:6px 0 10px">Support the archive</h2><p style="font-size:18px;line-height:1.55;margin:0;max-width:62ch">Lao in the Americas is free for everyone, and it is built and maintained in my spare time. I'm committed to keeping it donation-based for all readers, researchers, educators, and the families who share their stories. If this archive matters to you, you can help keep it going.</p></div>
-    <div class="bar"><a class="btn primary" data-donate href="#" target="_blank" rel="noopener" hidden>Become a paid subscriber</a><a class="btn" href="#support">Why it's free</a></div>
-  </div></section>
-  <section class="sec"><div class="wrap ldoors">
-    <a class="ldoor" href="#learn" style="background:var(--blue)"><b>Learn</b><span>A guided history in ten chapters, the laws that shaped Lao lives, and key terms.</span><span>Start reading →</span></a>
-    <a class="ldoor" href="#teach" style="background:var(--green)"><b>Teach</b><span>Lessons, primary sources and an oral history guide.</span><span>For educators →</span></a>
+</div>
+
+<!-- STANDARDS & BEST PRACTICES -->
+<div id="v-standards" data-view hidden>
+  <div class="chead" style="--c:#156ace"><div class="wrap"><a href="#">← Home</a><h1>Standards &amp; best practices</h1><p>Guides for families, students and partner organizations who record, describe and care for Lao history. They explain how this archive works, so what you share can be found, trusted and kept for the next generation.</p></div></div>
+  <section class="band"><div class="wrap stdgrid">
+    <nav class="toc" aria-label="On this page">
+      <a href="#standards" data-sec="std-oral">Oral history interviews</a>
+      <a href="#standards" data-sec="std-meta">Describing a record</a>
+      <a href="#standards" data-sec="std-roman">Lao names &amp; romanization</a>
+      <a href="#standards" data-sec="std-trans">Transcription &amp; translation</a>
+      <a href="#standards" data-sec="std-rights">Rights statements</a>
+      <a href="#standards" data-sec="std-digi">Digitizing photos &amp; papers</a>
+      <a href="#standards" data-sec="std-backup">The 3-2-1 backup rule</a>
+      <a href="#standards" data-sec="std-care">Caring for family collections</a>
+      <a href="#standards" data-sec="std-search">Search tips</a>
+      <a href="#standards" data-sec="std-gloss">Glossary</a>
+    </nav>
+    <div class="prose" style="max-width:none">
+      <div class="std" id="std-oral"><h2>Oral history interviews</h2><p>Ask permission before you record, tell the person how the recording will be shared, and let them skip any question or stop at any time. Record somewhere quiet, note the date and place, and say both names at the start.</p><p>The full list of questions, ready to copy, is in the <a href="#teach" data-sec="guide">oral history interview guide</a> on the Teach page.</p></div>
+      <div class="std" id="std-meta"><h2>Describing a record</h2><p>A good record answers who, what, where and when, and says where the original lives. Every record here has a title, a date or date range, a place, a type, a short description, the people and topics it is about, and a link to the original when another institution holds it.</p><p>When you don't know something, leave it blank or write "about 1980" rather than guessing. Others can fill in the gaps through <button class="btn" type="button" data-helplist style="min-height:0;padding:2px 10px">Help improve the archive</button>.</p><p>More on how records are made is on the <a href="#about" data-sec="ab-records">About page</a>.</p></div>
+      <div class="std" id="std-roman"><h2>Lao names and romanization <span class="soon">Draft</span></h2><p>Lao words have been spelled many ways in English, French and Spanish. Keep a person's name the way they and their family write it. For places, give the common English spelling and add the Lao script when you can, for example Vientiane (<span class="lao" lang="lo">ວຽງຈັນ</span>). Search finds common spelling variants, so you do not need to list every one.</p></div>
+      <div class="std" id="std-trans"><h2>Transcription and translation <span class="soon">Coming soon</span></h2><p>A style guide for transcribing interviews in Lao, English and mixed speech, and for marking translations, is being written.</p></div>
+      <div class="std" id="std-rights"><h2>Rights statements</h2><p>Each record carries a standard rights statement from <a href="https://rightsstatements.org/" target="_blank" rel="noopener">RightsStatements.org</a>, so you know how you may reuse it. The ones you will see most often:</p>
+        <div class="rslist">
+          <div><b>In Copyright</b>Protected by copyright. Ask the rights holder before reusing it.</div>
+          <div><b>In Copyright – Educational Use Permitted</b>You may use it for teaching and study without asking.</div>
+          <div><b>No Copyright – United States</b>Free to use in the United States.</div>
+          <div><b>Copyright Not Evaluated</b>The holding institution has not checked its status.</div>
+        </div>
+        <p>Family stories belong to the people who shared them. See <a href="#about" data-sec="ab-rights">consent, rights and takedowns</a>.</p></div>
+      <div class="std" id="std-digi"><h2>Digitizing family photos and papers <span class="soon">Draft</span></h2><p>Scan photos at 600 dpi and documents at 300 dpi or more, in color, and save a TIFF or high-quality JPEG. Scan the back of a photo too when it has writing on it. Name each file with the year and a short description, such as <i>1981-pi-mai-san-rafael.jpg</i>, and keep the originals.</p></div>
+      <div class="std" id="std-backup"><h2>The 3-2-1 backup rule</h2><p>Digital files disappear when a phone is lost, a hard drive fails or an account closes. Archivists protect them with the 3-2-1 rule:</p>
+        <div class="rslist">
+          <div><b>3 copies</b>Keep three copies of every file you care about: the original and two backups.</div>
+          <div><b>2 kinds of storage</b>Store them on at least two different kinds of storage, such as your computer and an external hard drive.</div>
+          <div><b>1 copy somewhere else</b>Keep one copy away from home, in a cloud service or with a relative in another city, so a fire or flood can't take them all.</div>
+        </div>
+        <p>Check your backups once a year and copy them to new storage every few years. Sharing a story or photo here adds another copy, but it is not a backup: keep your own full-size originals too.</p></div>
+      <div class="std" id="std-care"><h2>Caring for family collections <span class="soon">Draft</span></h2><p>Keep photos, papers and tapes somewhere cool, dry and dark, away from basements and attics. Store them flat in acid-free folders or boxes, and handle photos by the edges. Copy cassettes and videotapes before they wear out.</p></div>
+      <div class="std" id="std-search"><h2>Search tips</h2><p>Search looks at titles, places, names and descriptions. Try a town, a temple, a family name or a year. You can search in Lao script or in English, and narrow results by type or region in the <a href="#library">archive</a>.</p></div>
+      <div class="std" id="std-gloss"><h2>Glossary</h2><p>Key terms, from Pi Mai to parole, are defined on the <a href="#learn" data-sec="terms">Learn page</a>.</p></div>
+    </div>
   </div></section>
 </div>
 
@@ -738,7 +848,7 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 <div id="v-about" data-view hidden>
   <div class="chead" style="--c:#0e3a71"><div class="wrap"><a href="#">← Home</a><h1><span data-i18n="about.h1">About Lao in the Americas</span></h1><p data-i18n="about.lede">Who we are, what we collect, how records are made, and how your stories are protected.</p></div></div>
   <section class="band"><div class="wrap aboutgrid">
-    <nav class="toc" aria-label="On this page"><a href="#about" data-jump="ab-about">About</a><a href="#about" data-jump="ab-collect">What we collect</a><a href="#about" data-jump="ab-records">How records are made</a><a href="#about" data-jump="ab-rights">Consent, rights &amp; takedowns</a><a href="#about" data-jump="ab-privacy">Privacy</a><a href="#about" data-jump="ab-contact">Contact the editors</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#about" data-jump="ab-about">About</a><a href="#about" data-jump="ab-collect">What we collect</a><a href="#about" data-jump="ab-records">How records are made</a><a href="#about" data-jump="ab-rights">Consent, rights &amp; takedowns</a><a href="#about" data-jump="ab-cite">How to cite</a><a href="#about" data-jump="ab-privacy">Privacy</a><a href="#about" data-jump="ab-contact">Contact the editors</a></nav>
     <div class="prose aboutbody">
       <h2 id="ab-about">About the archive</h2>
       <p>Lao in the Americas is a digital archive of ethnic Lao life in the United States, Canada and South America: how families came, and the communities they have built since. It brings together family stories, writing and photographs shared by Lao people themselves, alongside news, books, films, research and archive records held by libraries and other institutions.</p>
@@ -769,6 +879,8 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
         <li><b>Records about other people's work.</b> Summaries point to work owned by its creators and the institutions that hold it. To reuse that work, ask its owner.</li>
       </ul>
 
+      <div id="ab-cite" class="citeslot"></div>
+
       <h2 id="ab-privacy">Privacy</h2>
       <p>To send a story you sign in with your email address, using a one-time link instead of a password. We use your email only to sign you in and to link your submissions to you, so you can follow them under My submissions. Only the archive's editors can see it. We don't sell or share anything you send. Pending submissions are visible only to you and the editors.</p>
       <p>To understand how the archive is used, we count visits with Google Analytics: which pages are read, roughly where visitors are (country or city), and what device they use. It doesn't tell us who you are, and we have turned off Google's advertising features. Your email and anything you submit are never sent to Google Analytics.</p>
@@ -798,8 +910,77 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
   <section class="band"><div class="wrap" id="mineBody"></div></section>
 </div>
 
-<footer><div class="wrap foot2"><span><b>Lao in the Americas</b> · <span class="lao" lang="lo">ລາວໃນທະວີບອາເມລິກາ</span> · <span data-i18n="foot.text">A digital archive of Lao life in the United States, Canada and South America. Family stories belong to the people who shared them. News, books, photos and archive items belong to their creators and the institutions that hold them; each record links to the original.</span></span><span class="bar"><a class="btn" href="#about" data-i18n="foot.about">About &amp; policies</a><a class="btn" href="#mine" data-i18n="foot.mine">My submissions</a><a class="btn" data-donate href="#" target="_blank" rel="noopener" hidden>Support the archive</a><button class="btn" type="button" data-random>Random story →</button></span></div><div class="wrap cite" id="citeBox" aria-labelledby="citeH"></div></footer>
+<footer><div class="wrap fmenus" id="footMenus"></div><div class="wrap" id="footCite"><div class="cite" id="citeBox" aria-labelledby="citeH"></div></div></footer>
 
+<script>
+/* MDL-style menus: one list drives the header dropdowns, the footer and the "Take part" band */
+(function(){
+var M=[
+ {k:"about",t:"About",c:"#0e3a71",p:"Who we are and how the archive works.",i:[
+  ["About the archive","Mission, founder and what we collect",{v:"about",sec:"ab-about"}],
+  ["How records are made","Where records come from and who checks them",{v:"about",sec:"ab-records"}],
+  ["Consent, rights & takedowns","Who owns what, and how to remove something",{v:"about",sec:"ab-rights"}],
+  ["Privacy","What we keep and why",{v:"about",sec:"ab-privacy"}],
+  ["How to cite","Chicago, APA and MLA",{v:"about",sec:"ab-cite"}],
+  ["Work with me","Help for groups building their own archive",{v:"work"}],
+  ["Contact the editors","Questions and corrections",{v:"about",sec:"ab-contact"}]]},
+ {k:"involved",t:"Get Involved",c:"#e54a4d",p:"Add to the record and help it grow.",i:[
+  ["Share your story","A story, photo, poem, book, film or event",{add:"story"}],
+  ["Story prompts","Questions to ask someone you love",{v:"",sec:"promptsSec"}],
+  ["This season's story call","My first winter",{v:"",sec:"callSec"}],
+  ["Help improve the archive","Add a missing date, place or source",{help:1}],
+  ["My submissions","See what you have shared",{v:"mine"}],
+  ["Share a collection","For community groups and institutions",{v:"about",sec:"ab-contact"}],
+  ["Support the archive","Keep it free for everyone",{v:"support"}]]},
+ {k:"projects",t:"Projects",c:"#eeab25",p:"Ways to explore beyond search.",i:[
+  ["Map & timeline","Every record pinned to a place and a year",{v:"map"}],
+  ["Tours","Numbered routes across the globe",{v:"tours"}],
+  ["Learn: a guided history","",{v:"learn",f:1}],
+  ["Teach with the archive","",{v:"teach",f:1}],
+  ["Timeline of the war in Laos","1945–1975, year by year",{v:"learn",sec:"warSec"}],
+  ["Laws & policies","The decisions that shaped Lao lives",{v:"learn",sec:"lawsSec"}],
+  ["Collections","Records grouped by kind and partner",{v:"collections"}],
+  ["Explore by region","United States, Canada, South America",{v:"",sec:"regionSec"}]]},
+ {k:"standards",t:"Standards & Best Practices",c:"#156ace",p:"Guides for recording and describing Lao history well.",i:[
+  ["Oral history interview guide","Plan, record and get consent",{v:"standards",sec:"std-oral"}],
+  ["Describing a record","What a good record includes",{v:"standards",sec:"std-meta"}],
+  ["Lao names & romanization","Spelling Lao names and places",{v:"standards",sec:"std-roman"}],
+  ["Transcription & translation","Lao, English and mixed speech",{v:"standards",sec:"std-trans"}],
+  ["Rights statements","What each label lets you do",{v:"standards",sec:"std-rights"}],
+  ["Digitizing photos & papers","Scanning at home, naming files",{v:"standards",sec:"std-digi"}],
+  ["The 3-2-1 backup rule","3 copies, 2 kinds of storage, 1 elsewhere",{v:"standards",sec:"std-backup"}],
+  ["Caring for family collections","Photos, papers and tapes",{v:"standards",sec:"std-care"}],
+  ["Search tips","Including searching in Lao script",{v:"standards",sec:"std-search"}],
+  ["Glossary","Key terms",{v:"standards",sec:"std-gloss"}]]}
+];
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function link(it,inner){var o=it[2];
+ if(o.add)return '<button type="button" data-add="'+o.add+'">'+inner+'</button>';
+ if(o.help)return '<button type="button" data-helplist>'+inner+'</button>';
+ var cur=(!o.sec&&o.v)?' data-v="'+o.v+'"':'';
+ return '<a href="#'+o.v+'"'+cur+(o.sec?' data-sec="'+o.sec+'"'+(o.here?' data-here="1"':''):'')+'>'+inner+'</a>'}
+M.forEach(function(m){var d=document.querySelector('.dd[data-menu="'+m.k+'"]');if(!d)return;
+ d.innerHTML='<button class="ddb" type="button" aria-expanded="false" aria-controls="dd-'+m.k+'">'+esc(m.t)+'</button><div class="ddp" id="dd-'+m.k+'" style="--c:'+m.c+'" hidden><p>'+esc(m.p)+'</p>'+m.i.filter(function(it){return !it[2].f}).map(function(it){return link(it,'<b>'+esc(it[0])+'</b><small>'+esc(it[1])+'</small>')}).join("")+'</div>'});
+var fm=document.getElementById("footMenus");if(fm)fm.innerHTML=M.map(function(m){return '<div><b>'+esc(m.t)+'</b>'+m.i.map(function(it){return link(it,esc(it[0]))}).join("")+'</div>'}).join("");
+var tp=null;if(tp)tp.innerHTML=M.slice(1).map(function(m){return '<div class="tp" style="--c:'+m.c+'"><h3>'+esc(m.k==="involved"?"Get involved":m.k==="standards"?"Standards & best practices":m.t)+'</h3><p>'+esc(m.p)+'</p>'+m.i.slice(0,5).map(function(it){return link(it,esc(it[0])+" →")}).join("")+'</div>'}).join("");
+function closeAll(ex){document.querySelectorAll(".ddb[aria-expanded=true]").forEach(function(b){if(b!==ex){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})}
+function goSec(id){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
+document.addEventListener("click",function(e){
+ var b=e.target.closest(".ddb");
+ if(b){var open=b.getAttribute("aria-expanded")==="true";closeAll(b);b.setAttribute("aria-expanded",open?"false":"true");document.getElementById(b.getAttribute("aria-controls")).hidden=open;return}
+ if(!e.target.closest(".ddp"))closeAll();else if(e.target.closest("a,button"))closeAll();
+ var a=e.target.closest("a[data-sec]");if(!a)return;
+ e.preventDefault();var v=(a.getAttribute("href")||"#").slice(1);
+ if(a.dataset.here||location.hash.slice(1)===v)goSec(a.dataset.sec);
+ else{location.hash=v;setTimeout(function(){goSec(a.dataset.sec)},150)}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector(".ddb[aria-expanded=true]");closeAll();if(o)o.focus()}});
+function mark(){document.querySelectorAll(".dd").forEach(function(d){var v=location.hash.slice(1),k=d.dataset.menu;
+ var on=(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="map"||v==="tours"||v==="collections"||/^c-|^t-/.test(v)))||(k==="standards"&&v==="standards");
+ d.classList.toggle("cur",on)})}
+addEventListener("hashchange",function(){setTimeout(mark,0)});mark();
+})();
+</script>
 <script src="/vendor/supabase.js"></script>
 <script src="/supabase-bridge.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -1139,7 +1320,7 @@ function flyTour(){const t=tourBy(S.tour),st=tourStops(t);if(!st.length||!W)retu
 function route(){const h=location.hash.slice(1);let v="home";
   if(h.startsWith("t-")&&tourBy(h.slice(2))){v="map";S.tour=h.slice(2);S.mode="tour";S.sel=null;S.tourFlown=null}
   else if(h==="map"||h.startsWith("s-")){v="map";if(h==="map"&&S.tour){S.tour=null;if(S.mode!=="add")S.mode="list"}}
-  else if(h==="learn")v="learn";else if(h==="teach")v="teach";else if(h==="library")v="library";else if(h==="voices")v="voices";else if(h==="tours"){v="map";S.jumpTours=true;if(S.tour){S.tour=null;if(S.mode==="tour")S.mode="list"}}else if(h==="support")v="support";else if(h==="collections")v="collections";else if(h==="admin")v="admin";else if(h==="mine")v="mine";else if(h==="about")v="about";else if(h==="work")v="work";
+  else if(h==="learn")v="learn";else if(h==="teach")v="teach";else if(h==="library")v="library";else if(h==="voices")v="voices";else if(h==="tours"){v="map";S.jumpTours=true;if(S.tour){S.tour=null;if(S.mode==="tour")S.mode="list"}}else if(h==="support")v="support";else if(h==="collections")v="collections";else if(h==="admin")v="admin";else if(h==="mine")v="mine";else if(h==="about")v="about";else if(h==="work")v="work";else if(h==="standards")v="standards";
   else if(h.startsWith("i-")){v="item";S.item=h.slice(2);S.itemKey=null}
   else if(h.startsWith("c-")&&COLS.some(c=>"c-"+c.slug===h)){v="col";S.col=h.slice(2)}
   if(v!=="map"&&S.tour){S.tour=null;if(S.mode==="tour")S.mode="list"}
@@ -1407,7 +1588,7 @@ $("#terms").innerHTML=TERMS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</
 wireTeach();renderTeach();
 const SITE_URL="https://laoarchive.org/",SITE_NAME="Lao in the Americas",SITE_YEAR="2026";
 let CITES=[];
-function updateCite(){const box=$("#citeBox");if(!box)return;const now=new Date(),mo=now.toLocaleString("en-US",{month:"long"}),moS=now.toLocaleString("en-US",{month:"short"}),d=now.getDate(),y=now.getFullYear();
+function updateCite(){const box=$("#citeBox");if(!box)return;{const slot=S.view==="about"?$("#ab-cite"):$("#footCite");if(slot&&box.parentNode!==slot)slot.appendChild(box);box.hidden=!(S.view==="about"||S.view==="item")}const now=new Date(),mo=now.toLocaleString("en-US",{month:"long"}),moS=now.toLocaleString("en-US",{month:"short"}),d=now.getDate(),y=now.getFullYear();
   const rec=S.view==="item"?(S.all.find(x=>x.id===S.item)||null):null,t=rec?String(rec.title||"Untitled"):"",kind=rec?(TMAP[typeOf(rec)]||["","Record"])[1]:"",U=rec?SITE_URL+"#i-"+rec.id:SITE_URL;
   CITES=rec?[["Chicago",`${SITE_NAME}. “${t}.” ${kind}. Accessed ${mo} ${d}, ${y}. ${U}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${t} [${kind}]. Retrieved ${mo} ${d}, ${y}, from ${U}`],["MLA",`“${t}.” ${SITE_NAME}, ${SITE_YEAR}, ${U}. Accessed ${d} ${moS}. ${y}.`]]
     :[["Chicago",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}. Accessed ${mo} ${d}, ${y}. ${U}.`],["APA",`${SITE_NAME}. (${SITE_YEAR}). ${SITE_NAME}: A digital archive of Lao life in the Americas. Retrieved ${mo} ${d}, ${y}, from ${U}`],["MLA",`${SITE_NAME}: A Digital Archive of Lao Life in the Americas. ${SITE_YEAR}, ${U}. Accessed ${d} ${moS}. ${y}.`]];
@@ -1882,7 +2063,7 @@ function renderMine(){const el=$("#mineBody");
   el.innerHTML=mySubs.length?`<div class="qlist">${[...mySubs].sort((a,b)=>(+b.submitted||0)-(+a.submitted||0)).map(s=>subCard(s,false)).join("")}</div>`:`<p class="note">You haven't sent anything yet.</p><p><button class="btn primary" type="button" data-add="story">Share your story</button></p>`}
 
 /* ---------- data ---------- */
-renderLearn();route();renderPanel();
+renderLearn();route();renderPanel();updateCite();
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&/\/_blob\//.test(t.src||"")){t.style.visibility="hidden"}},true);
 const C=window.archiveApp;
 const timer=setTimeout(()=>{if(!S.stories.length){S.status="The shared archive can't be reached yet. Stories will appear when it connects.";render();if(S.view==="map")renderPanel()}},10000);
