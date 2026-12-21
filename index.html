@@ -535,7 +535,6 @@ aside{top:128px;max-height:calc(100vh - 144px)}
       <div class="dd" data-menu="resources"></div>
       <div class="dd" data-menu="about"></div>
       <div class="dd" data-menu="involved"></div>
-      <div class="dd" data-menu="projects"></div>
       <div class="dd" data-menu="standards"></div>
       <a href="#support" data-v="support" class="nsupport" aria-label="Support the Archive"><span class="nl-long">Support the Archive</span><span class="nl-short" aria-hidden="true">Support</span></a>
       <a href="#admin" data-v="admin" id="navAdmin" hidden>Admin<span id="qn" hidden></span></a>
@@ -952,11 +951,6 @@ var M=[
   ["My submissions","See what you have shared",{v:"mine"}],
   ["Share a collection","For community groups and institutions",{v:"about",sec:"ab-contact"}],
   ["Support the archive","Keep it free for everyone",{v:"support"}]]},
- {k:"projects",t:"Projects",c:"#eeab25",p:"Ways to explore beyond search.",i:[
-  ["Map & timeline","Every record pinned to a place and a year",{v:"map"}],
-  ["Tours","Numbered routes across the globe",{v:"tours"}],
-  ["Collections","Records grouped by kind and partner",{v:"collections"}],
-  ["Explore by region","United States, Canada, South America",{v:"",sec:"regionSec"}]]},
  {k:"standards",t:"Standards & Best Practices",c:"#156ace",p:"Guides for recording and describing Lao history well.",i:[
   ["Oral history interview guide","Plan, record and get consent",{v:"standards",sec:"std-oral"}],
   ["Describing a record","What a good record includes",{v:"standards",sec:"std-meta"}],
@@ -992,7 +986,7 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector(".ddb[aria-expanded=true]");closeAll();if(o)o.focus()}});
 function mark(){document.querySelectorAll(".dd").forEach(function(d){var v=location.hash.slice(1),k=d.dataset.menu;
- var on=(k==="resources"&&(v==="learn"||v==="teach"))||(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="collections"||/^c-/.test(v)))||(k==="standards"&&v==="standards");
+ var on=(k==="resources"&&(v==="learn"||v==="teach"))||(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="standards"&&v==="standards");
  d.classList.toggle("cur",on)})}
 addEventListener("hashchange",function(){setTimeout(mark,0)});mark();
 })();
