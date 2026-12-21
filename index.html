@@ -489,7 +489,7 @@ aside{top:128px;max-height:calc(100vh - 144px)}
 .mapband li{display:flex;align-items:center;gap:10px}
 .mapband li i{width:26px;height:8px;border-radius:4px;flex:none}
 @media(max-width:780px){.mapband{grid-template-columns:minmax(0,1fr)}}
-.fmenus{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px;padding-bottom:28px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.fmenus{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px;padding-bottom:12px}
 .fmenus b{display:block;font-size:15px;margin-bottom:8px}
 .fmenus a,.fmenus button{display:block;font:inherit;font-size:14px;color:var(--mute);text-decoration:none;background:none;border:0;padding:3px 0;cursor:pointer;text-align:left}
 .fmenus a:hover,.fmenus button:hover{color:var(--indigo);text-decoration:underline}
@@ -906,7 +906,7 @@ aside{top:128px;max-height:calc(100vh - 144px)}
   <section class="band"><div class="wrap" id="mineBody"></div></section>
 </div>
 
-<footer><div class="wrap fmenus" id="footMenus"></div><div class="wrap foot2"><span><b>Lao in the Americas</b> · <span class="lao" lang="lo">ລາວໃນທະວີບອາເມລິກາ</span> · <span data-i18n="foot.text">A digital archive of Lao life in the United States, Canada and South America. Family stories belong to the people who shared them. News, books, photos and archive items belong to their creators and the institutions that hold them; each record links to the original.</span></span><span class="bar"><a class="btn" href="#about" data-i18n="foot.about">About &amp; policies</a><a class="btn" href="#mine" data-i18n="foot.mine">My submissions</a><a class="btn" data-donate href="#" target="_blank" rel="noopener" hidden>Support the archive</a><button class="btn" type="button" data-random>Random story →</button></span></div><div class="wrap cite" id="citeBox" aria-labelledby="citeH"></div></footer>
+<footer><div class="wrap fmenus" id="footMenus"></div><div class="wrap cite" id="citeBox" aria-labelledby="citeH"></div></footer>
 
 <script>
 /* MDL-style menus: one list drives the header dropdowns, the footer and the "Take part" band */
@@ -925,6 +925,7 @@ var M=[
   ["Story prompts","Questions to ask someone you love",{v:"",sec:"promptsSec"}],
   ["This season's story call","My first winter",{v:"",sec:"callSec"}],
   ["Help improve the archive","Add a missing date, place or source",{help:1}],
+  ["My submissions","See what you have shared",{v:"mine"}],
   ["Share a collection","For community groups and institutions",{v:"about",sec:"ab-contact"}],
   ["Support the archive","Keep it free for everyone",{v:"support"}]]},
  {k:"projects",t:"Projects",c:"#eeab25",p:"Ways to explore beyond search.",i:[
