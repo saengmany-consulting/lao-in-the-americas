@@ -454,6 +454,7 @@ details.lp[open]>summary .chev{transform:rotate(90deg)}
 
 /* ---- MDL-style menus (redesign-mdl-menus) ---- */
 html{scroll-padding-top:130px}
+nav a[aria-current]:not(.ddp a){background:var(--indigo);color:#fff}
 .citeslot .cite{margin-top:28px;border-top:0;padding-top:0}
 .citeslot .cite h2{font-size:clamp(26px,3vw,34px)}
 @media(max-width:1279px){.nsupport .nl-long{display:none}.nsupport .nl-short{display:inline}}
@@ -976,7 +977,7 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector(".ddb[aria-expanded=true]");closeAll();if(o)o.focus()}});
 function mark(){document.querySelectorAll(".dd").forEach(function(d){var v=location.hash.slice(1),k=d.dataset.menu;
- var on=(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="map"||v==="tours"||v==="collections"||/^c-|^t-/.test(v)))||(k==="standards"&&v==="standards");
+ var on=(k==="about"&&(v==="about"||v==="work"))||(k==="involved"&&v==="support")||(k==="projects"&&(v==="collections"||/^c-/.test(v)))||(k==="standards"&&v==="standards");
  d.classList.toggle("cur",on)})}
 addEventListener("hashchange",function(){setTimeout(mark,0)});mark();
 })();
